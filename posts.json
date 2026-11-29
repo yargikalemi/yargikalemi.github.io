@@ -149,6 +149,18 @@
   {
     "id": "13",
     "featured": false,
+    "title": "Gözaltına Alındığınızda İlk 24 Saatte Yapmanız Gereken 5 Şey",
+    "category": "Ceza Hukuku",
+    "excerpt": "Gözaltına alınmanız suçlu olduğunuz anlamına gelmez. Bu süreçte öncelikle sakin olun, hangi suç şüphesiyle işlem yapıldığını öğrenin ve haklarınızın size bildirilmesini isteyin. Mümkünse kendi avukatınızla görüşün veya barodan müdafi talep edin.",
+    "date": "6 Mayıs 2026",
+    "readTime": 1,
+    "content": "<p></p><div class=\"z-0 flex min-h-[46px] justify-start\"></div><div class=\"mt-3 w-full empty:hidden\"><div class=\"text-center\"><div><div class=\"inline-flex border border-gray-100 dark:border-gray-700 rounded-xl\"><div class=\"bg-token-main-surface-tertiary w-px flex-1 self-stretch\"></div></div></div></div></div><p></p><div class=\"flex max-w-full flex-col gap-4 grow\"><div data-message-author-role=\"assistant\" data-message-id=\"98f2c476-7559-4ad6-84d0-8bda3ac33110\" dir=\"auto\" data-message-model-slug=\"gpt-5-5\" class=\"min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal outline-none keyboard-focused:focus-ring [.text-message+&amp;]:mt-1\" data-turn-start-message=\"true\" tabindex=\"0\"><div class=\"flex w-full flex-col gap-1 empty:hidden\"><div class=\"markdown prose dark:prose-invert wrap-break-word w-full light markdown-new-styling\"><p data-start=\"66\" data-end=\"579\" class=\"PDq2pG_selectionAnchorContainer\" style=\"text-align: justify;\">Gözaltına alınmanız suçlu olduğunuz anlamına gelmez. Bu süreçte öncelikle sakin olun, hangi suç şüphesiyle işlem yapıldığını öğrenin ve haklarınızın size bildirilmesini isteyin. Mümkünse kendi avukatınızla görüşün veya barodan müdafi talep edin. Avukatınızla görüşmeden ayrıntılı ifade vermemek ve gerektiğinde susma hakkınızı kullanmak, ceza soruşturmasının sağlıklı yürütülmesi açısından önemli bir hukuki güvencedir. Ayrıca gözaltına alındığınızın yakınlarınıza bildirilmesini isteme hakkınız da bulunmaktadır.<span aria-hidden=\"true\" class=\"PDq2pG_selectionAnchor\"></span></p>\n<p data-start=\"581\" data-end=\"1077\" data-is-last-node=\"\" data-is-only-node=\"\" style=\"text-align: justify;\">İfade veya diğer resmi tutanakları okumadan imzalamayın; eksik ya da gerçeğe aykırı olduğunu düşündüğünüz hususların tutanağa geçirilmesini talep edin. Darp, kötü muamele veya sağlık sorununuz varsa derhal doktor muayenesi isteyerek bunların resmi kayıtlara geçirilmesini sağlayın. Ceza soruşturmalarında ilk saatlerde yapılan işlemler ve verilen beyanlar sürecin tamamını etkileyebileceğinden, haklarınızı bilerek hareket etmeniz ve hukuki destek almanız olası hak kayıplarının önüne geçecektir.</p></div></div></div></div>",
+    "slug": "gozaltina-alindiginizda-ilk-24-saatte-yapmaniz-gereken-5-sey-gozaltina-alinmak-s",
+    "image": "images/1783249024730_g_zalt__24_saat.png"
+  },
+  {
+    "id": "14",
+    "featured": false,
     "title": "Hâkim ve Cumhuriyet Savcılarına Rücû Davasında Bir Yıllık Süre, Bekletici Mesele ve Görevli Mahkeme",
     "category": "Ceza Muhakemeleri Hukuku",
     "excerpt": "Hâkim savcılar aleyhine açılacak rücû davalarında görevli mahkeme neresi olmalıdır? Görevli mahkemenin belirlenmesinde yasal düzenlemeye ihtiyaç var mı? Rücu davalarında bir yıllık dava açma süresi ne zaman başlatılacaktır? Bir yıllık süre hak düşürücü bir süre midir? Rücu davalarında görevi kötüye kullanma suçundan görülen davanın kesinleşmesi beklenmeli mi? Hazine hâkim savcıların eylemlerini haksız fiil esaslarına göre nasıl ıspatlayacaktır?..",
@@ -159,7 +171,7 @@
     "slug": "h-kim-ve-cumhuriyet-savcilarina-ruc-davasinda-bir-yillik-sure-bekletici-mesele-v"
   },
   {
-    "id": "14",
+    "id": "15",
     "featured": false,
     "title": "Yurt Dışı Çıkış Yasağı Ne Zaman Kalkar? Adli ve İdari Tahdit, Denetimli Serbestlikte Yurt Dışına Çıkış",
     "category": "Ceza Muhakemeleri Hukuku",
@@ -171,7 +183,7 @@
     "slug": "yurt-disi-cikis-yasagi-ne-zaman-kalkar-adli-ve-idari-tahdit-denetimli-serbestlik"
   },
   {
-    "id": "15",
+    "id": "16",
     "featured": false,
     "title": "Avukatın Yapay Zekâya Müvekkil Bilgilerini Yüklemesinin Veri Gizliliği ve Meslekî Sır Saklama Açısından Riskleri",
     "category": "Tüketici Hukuku",
@@ -184,7 +196,7 @@
     "slug": "avukatin-yapay-zek-ya-muvekkil-bilgilerini-yuklemesinin-veri-gizliligi-ve-meslek"
   },
   {
-    "id": "16",
+    "id": "17",
     "featured": false,
     "title": "Bankacılık ve Bilişim Sistemleri Aracılığıyla İşlenen IBAN Dolandırıcılığı:\nHukuki Boyut, Mağdur Hakları ve Başvuru Yolları",
     "category": "Ceza Hukuku",
@@ -197,7 +209,7 @@
     "image": "images/1782455579513_iban_dolandiriciligi_95kb.jpg"
   },
   {
-    "id": "17",
+    "id": "18",
     "featured": false,
     "title": "POS Cihazı Dolandırıcılığı:\nKart Sahipleri ve Esnafın Bilmesi Gerekenler, Haklar ve Başvuru Yolları",
     "category": "Ceza Hukuku",
@@ -210,7 +222,7 @@
     "image": "images/1782309288923_pos_doland_r_c_l___.jpeg"
   },
   {
-    "id": "18",
+    "id": "19",
     "featured": false,
     "title": "Mesafeli Sözleşmelerde Tüketicinin Cayma Hakkı ve Uygulamada Yaşanan Uyuşmazlıklar",
     "category": "Tüketici Hukuku",
@@ -222,7 +234,7 @@
     "image": "images/1781699605229_canva-MADF0e2C7jY.jpg"
   },
   {
-    "id": "19",
+    "id": "20",
     "featured": false,
     "title": "Tüketicinin Güvencesi: Tüketici Hakem Heyetleri",
     "category": "Tüketici Hukuku",
@@ -233,7 +245,7 @@
     "slug": "tuketicinin-guvencesi-tuketici-hakem-heyetleri-2"
   },
   {
-    "id": "20",
+    "id": "21",
     "featured": false,
     "title": "Tüketici Hakem Heyetine Nasıl Başvurulur?",
     "category": "Tüketici Hukuku",
@@ -243,18 +255,6 @@
     "content": "<p><span style=\"font-size: 0.91rem;\"><b>Olay:</b></span></p><p><span style=\"font-size: 0.91rem;\">“Online aldığım ürün ayıplı çıktı, satıcı oyalıyor, iade de yapmıyor, ne yapmalıyım?\" şeklinde sorun ileten bir tüketicinin takip edebileceği yol haritası şöyle sıralanabilir:</span></p><p><span style=\"font-size: 0.91rem;\"><b>Öncelikle&nbsp;</b>6502 sayılı Tüketicinin Korunması Hakkında Kanunun 68. maddesi ve</span><span style=\"font-size: 0.91rem;\">&nbsp;Tüketici Hakem Heyetleri Yönetmeliğinin 11. maddesi gereğince;</span></p><p><b>2026 yılı için 186.000.TL ve altındaki tutarlar için Tüketici Hakem Heyetine başvuru yapılması gerekir.</b></p><p>186.000 TL üzeri parasal değerler için ise doğrudan Tüketici Mahkemelerine başvurulur.&nbsp;</p><p>Hakem heyeti mahkeme öncesi bir ön çözüm yoludur.</p><p><b>HAKEM HEYETİNE BAŞVURU YÖNTEMİ:</b></p><p>1. <b>e-Devlet üzerinden</b> → Tüketici Hakem Heyetine Başvuru (Tüketici Bilgi Sistemi üzerinden)</p><p>2. <b>Fatura, sözleşme, ekran görüntüsü gibi deliller yüklenir</b></p><p><span style=\"font-size: 0.91rem;\">3. <b>Talep net olarak yazılmalı</b> (iade / değişim / bedel indirimi)</span></p><p>4. Ve başvuru tamamlanır.&nbsp;<span style=\"font-size: 0.91rem;\">Süreç sistemden takip edilir.</span></p><p><b>Şu Hatalar Yapılmamalı:</b></p><p>• Belgeleri yüklemeyi unutmak</p><p>• Talebi açıkça yazmama (“mağdurum” demekle yetinilmesi gibi)</p><p>• Adresinin bağlı olduğu heyete başvurmamak</p><p><span style=\"font-size: 0.91rem;\">• Süreleri kaçırmak</span></p><p><b>Ne Zaman Avukat Gerekir?</b></p><p>• Yüksek bedelli uyuşmazlıklarda</p><p>• Teknik/ayıp tartışmalı dosyalarda</p><p>• Banka/finans işlemlerinde</p>",
     "slug": "baslik-pratik-rehberler-tuketici-hakem-heyetine-nasil-basvurulur",
     "image": "images/1781623229287_canva-MADAzRhDbcM.jpg"
-  },
-  {
-    "id": "21",
-    "featured": false,
-    "title": "Gözaltına Alındığınızda İlk 24 Saatte Yapmanız Gereken 5 Şey",
-    "category": "Ceza Hukuku",
-    "excerpt": "Gözaltına alınmanız suçlu olduğunuz anlamına gelmez. Bu süreçte öncelikle sakin olun, hangi suç şüphesiyle işlem yapıldığını öğrenin ve haklarınızın size bildirilmesini isteyin. Mümkünse kendi avukatınızla görüşün veya barodan müdafi talep edin.",
-    "date": "6 Mayıs 2026",
-    "readTime": 1,
-    "content": "<p></p><div class=\"z-0 flex min-h-[46px] justify-start\"></div><div class=\"mt-3 w-full empty:hidden\"><div class=\"text-center\"><div><div class=\"inline-flex border border-gray-100 dark:border-gray-700 rounded-xl\"><div class=\"bg-token-main-surface-tertiary w-px flex-1 self-stretch\"></div></div></div></div></div><p></p><div class=\"flex max-w-full flex-col gap-4 grow\"><div data-message-author-role=\"assistant\" data-message-id=\"98f2c476-7559-4ad6-84d0-8bda3ac33110\" dir=\"auto\" data-message-model-slug=\"gpt-5-5\" class=\"min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal outline-none keyboard-focused:focus-ring [.text-message+&amp;]:mt-1\" data-turn-start-message=\"true\" tabindex=\"0\"><div class=\"flex w-full flex-col gap-1 empty:hidden\"><div class=\"markdown prose dark:prose-invert wrap-break-word w-full light markdown-new-styling\"><p data-start=\"66\" data-end=\"579\" class=\"PDq2pG_selectionAnchorContainer\" style=\"text-align: justify;\">Gözaltına alınmanız suçlu olduğunuz anlamına gelmez. Bu süreçte öncelikle sakin olun, hangi suç şüphesiyle işlem yapıldığını öğrenin ve haklarınızın size bildirilmesini isteyin. Mümkünse kendi avukatınızla görüşün veya barodan müdafi talep edin. Avukatınızla görüşmeden ayrıntılı ifade vermemek ve gerektiğinde susma hakkınızı kullanmak, ceza soruşturmasının sağlıklı yürütülmesi açısından önemli bir hukuki güvencedir. Ayrıca gözaltına alındığınızın yakınlarınıza bildirilmesini isteme hakkınız da bulunmaktadır.<span aria-hidden=\"true\" class=\"PDq2pG_selectionAnchor\"></span></p>\n<p data-start=\"581\" data-end=\"1077\" data-is-last-node=\"\" data-is-only-node=\"\" style=\"text-align: justify;\">İfade veya diğer resmi tutanakları okumadan imzalamayın; eksik ya da gerçeğe aykırı olduğunu düşündüğünüz hususların tutanağa geçirilmesini talep edin. Darp, kötü muamele veya sağlık sorununuz varsa derhal doktor muayenesi isteyerek bunların resmi kayıtlara geçirilmesini sağlayın. Ceza soruşturmalarında ilk saatlerde yapılan işlemler ve verilen beyanlar sürecin tamamını etkileyebileceğinden, haklarınızı bilerek hareket etmeniz ve hukuki destek almanız olası hak kayıplarının önüne geçecektir.</p></div></div></div></div>",
-    "slug": "gozaltina-alindiginizda-ilk-24-saatte-yapmaniz-gereken-5-sey-gozaltina-alinmak-s",
-    "image": "images/1783249024730_g_zalt__24_saat.png"
   },
   {
     "id": "22",
