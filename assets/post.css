@@ -135,6 +135,12 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
 .if-note{font-size:.77rem;color:var(--text3);margin-top:.8rem;display:flex;align-items:flex-start;gap:.4rem;line-height:1.55}
 .if-ok{color:var(--accent);font-weight:700;padding:.6rem 0;font-size:.95rem}
 .if-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Telefonda iki yana yaslama kelimeler arasında büyük boşluklar bırakıyordu → dar ekranda sola yasla.
+   (Yalnızca "iki yana yaslı" paragraflar etkilenir; ortalanmış başlıklar vb. aynen kalır. Bilgisayarda değişiklik yok.) */
+@media(max-width:600px){
+  .post-body [style*="text-align: justify"],.post-body [style*="text-align:justify"],.post-body [align="justify"],
+  .post-body.yk-std p,.post-body.yk-std li{text-align:left!important}
+}
 @media(max-width:640px){
   .wrap{padding:2rem 1.1rem 3.5rem}h1.post-title{font-size:1.7rem}.post-body{font-size:.98rem}.hdr-in{padding:0 1rem}
   .post-body h2{font-size:1.35rem}.post-body h3{font-size:1.15rem}

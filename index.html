@@ -10,8 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Yazı tipi ve ikon dosyaları sayfanın çizilmesini BEKLETMEZ (mobilde ilk açılış hızlanır) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
     <link rel="icon" type="image/png" href="logo1.png">
     <link rel="apple-touch-icon" href="logo1.png">
     <meta name="theme-color" content="#0D9488">
@@ -1616,20 +1621,22 @@
         if (!src || /^https?:/i.test(src)) return null;
         return (/^images\/[^?#]+\.(png|jpe?g|jfif)$/i.test(src) || /^(cezahukuku\.jpg|idarehukuku\.jpeg|yazifoto\.jpg)$/.test(src)) ? src + '.webp' : null;
     }
-    function cardMedia(img) {
+    function cardMedia(img, eager) {
         if (!img) return '';
         const w = webpOf(img), src = w || img;
+        const load = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
         const fallback = w ? "if(!this.dataset.f){this.dataset.f=1;this.src='" + img + "';var b=this.previousElementSibling;if(b)b.style.backgroundImage='url(" + img + ")';return;}" : '';
         return '<div class="card-blur-bg" style="background-image:url(' + src + ');"></div>' +
-               '<img class="card-img-sharp" loading="lazy" decoding="async" src="' + src + '" alt="" ' +
+               '<img class="card-img-sharp" ' + load + ' decoding="async" src="' + src + '" alt="" ' +
                     'onload="this.classList.add(\'loaded\');var b=this.previousElementSibling;if(b)b.classList.add(\'loaded\');" ' +
                     'onerror="' + fallback + 'this.remove();">';
     }
 
     async function loadPosts() {
         try {
+            // Hafif liste (yazı metinleri yok, ~15 KB); yoksa eski tam dosyaya düş (~600+ KB)
             const [postsRes, catsRes] = await Promise.all([
-                fetch('posts.json?_=' + Date.now()),
+                fetch('posts-index.json?_=' + Date.now()).then(r => r.ok ? r : fetch('posts.json?_=' + Date.now())),
                 fetch('categories.json?_=' + Date.now())
             ]);
             const raw = await postsRes.json();
@@ -1656,7 +1663,7 @@
         sec.style.display = '';
         const img = postImg(post);
         const col = catColor(post.category);
-        const media = cardMedia(img);
+        const media = cardMedia(img, true);   // ilk ekranda görünen büyük görsel → hemen yükle
         card.innerHTML =
             '<div class="featured-media"><span class="featured-badge">★ Editörün Seçimi</span>' + media + '</div>' +
             '<div class="featured-content">' +
@@ -1890,6 +1897,10 @@
         if (!post) return;
         // Yazı sayfasına doğrudan git (eskiden önce HEAD isteği atılıyordu → mobilde gecikme)
         if (post.slug) { window.location.href = 'posts/' + post.slug + '.html'; return; }
+        // Sayfası olmayan (çok eski) yazı: metni yalnızca bu durumda tam dosyadan çek
+        if (post.content === undefined) {
+            try { const full = await (await fetch('posts.json?_=' + Date.now())).json(); const f = full.find(p => p.id === id); if (f) post.content = f.content; } catch(e) {}
+        }
         // Fallback modal for posts without a page or when page missing
         document.getElementById('modal-cat').textContent = post.category;
         document.getElementById('modal-title').textContent = post.title;

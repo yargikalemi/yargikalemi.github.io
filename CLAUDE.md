@@ -15,6 +15,11 @@ Kullanım: site ve admin paneli telefondan da yoğun kullanılıyor → her değ
 - `worker.js`        → Cloudflare Worker: ziyaretçi yorum/sorularını comments.json'a "pending" ekler (WORKER_KURULUM.md)
 - `yasal.html`, `404.html`, `sitemap.xml`, `robots.txt`, `CNAME`
 - Veri: `posts.json`, `categories.json`, `faq.json`, `faq-categories.json`, `comments.json`, `trash.json`
+- `posts-index.json` → ana sayfanın yüklediği hafif liste (content yok). posts.json ile AYNI commit'te yazılır
+  (`publishPosts` / `savePosts`); yoksa index.html posts.json'a düşer
+- Taslaklar: cihazda (localStorage `yk_drafts`) + GİZLİ depo `yargikalemi/yargikalemi-taslaklar` → drafts.json.
+  Site deposu herkese açık olduğu için taslaklar ASLA bu depoya yazılmaz
+- posts.json'daki `updated` (YYYY-AA-GG) alanı: sitemap lastmod ve JSON-LD dateModified için
 - Görseller: `images/`. Eski PNG/JPG'lerin yanında `x.png.webp` kopyası var; site önce WebP'yi dener,
   yüklenemezse orijinale düşer. Yeni yüklemeler admin'de otomatik WebP'ye çevrilir.
 
@@ -29,7 +34,9 @@ Kullanım: site ve admin paneli telefondan da yoğun kullanılıyor → her değ
   tek commit (Git Data API) + posts.json çakışma kontrolü; çalışmazsa eski dosya-dosya yönteme düşer.
 - Düzenlenen yazı `editingSlug` ile takip edilir (id sıra numarasıdır, kayabilir).
 - Yazı standardı: YAZI_STANDARDI.md. Dönüştürücü: `sanitizeToStandard()`.
-- posts.json formatı: {id, featured, title, category, excerpt, date ("9 Eylül 2026"), readTime, content(HTML), slug, image?, scheduledAt?}
+- posts.json formatı: {id, featured, title, category, excerpt, date ("9 Eylül 2026"), readTime, content(HTML), slug, image?, scheduledAt?, updated?}
+- Açılışta (boot → launchApp) senkron çalışan kodun kullandığı let/const'lar boot'tan ÖNCE tanımlanmalı (TDZ hatası)
+- Telefonda (≤600px) iki yana yaslı paragraflar sola yaslanır (post.css); bilgisayarda yaslı kalır
 - Commit: her tamamlanan özellik sonrası yerel commit at. GitHub'a push = canlı yayın → kullanıcı onayı olmadan push yapılmaz.
   Push öncesi `git pull --rebase` (admin paneli canlı repoya sürekli commit atar).
 
