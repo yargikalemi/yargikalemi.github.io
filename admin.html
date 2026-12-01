@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Admin paneli yalnızca açık temada çalışır: telefonun "zorla karanlık mod"u editörü bozmasın -->
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
 <title>Yargı Kalemi — Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,6 +25,7 @@
     --shadow-md:     0 8px 24px rgba(0,0,0,.09);
     --radius:        6px;
     --tr:            .22s ease;
+    color-scheme: light only;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{font-size:16px}
@@ -76,7 +80,7 @@ a{text-decoration:none;color:inherit}
 #main-content{margin-left:240px;min-height:100vh;display:flex;flex-direction:column}
 #topbar{height:56px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.3rem;gap:.8rem;position:sticky;top:0;z-index:100}
 #topbar-title{font-size:.96rem;font-weight:700;flex:1}
-#ham-btn{display:none;background:none;border:none;font-size:1.05rem;color:var(--text-secondary);cursor:pointer}
+#ham-btn{display:none;background:none;border:none;font-size:1.05rem;color:var(--text-secondary);cursor:pointer;min-width:40px;min-height:40px;align-items:center;justify-content:center}
 .btn-new{display:flex;align-items:center;gap:.35rem;padding:.42rem .85rem;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:.81rem;font-weight:600;cursor:pointer;transition:background var(--tr)}
 .btn-new:hover{background:var(--accent-hover)}
 
@@ -216,23 +220,71 @@ a{text-decoration:none;color:inherit}
 .cat-tag-del{background:none;border:none;color:var(--accent);cursor:pointer;font-size:.85rem;padding:0;line-height:1;display:flex;align-items:center;opacity:.6}
 .cat-tag-del:hover{opacity:1;color:#DC2626}
 .cat-mgmt-add{display:flex;gap:.5rem;margin-top:.55rem}
-#editor-content{min-height:320px;padding:.95rem;outline:none;font-size:.91rem;line-height:1.72;color:var(--text-primary)}
-#editor-content:empty::before{content:attr(data-placeholder);color:#D1CCC4;pointer-events:none}
-#editor-content h1{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;margin:1.2rem 0 .5rem}
-#editor-content h2{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:700;margin:1rem 0 .4rem}
-#editor-content h3{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:700;margin:.85rem 0 .32rem}
+/* Editör içeriği = yayınlanan sayfanın (assets/post.css) birebir aynısı → ne görüyorsan o yayınlanır */
+#editor-content{min-height:360px;padding:1.1rem 1.25rem;outline:none;font-family:'Inter',sans-serif;font-size:1.06rem;line-height:1.9;color:var(--text-secondary);overflow-wrap:break-word;word-break:break-word}
+#editor-content:empty::before{content:attr(data-placeholder);color:#B8B2A8;pointer-events:none}
+#editor-content>*+*{margin-top:1rem}
+#editor-content p,#editor-content li{text-align:justify}
+#editor-content h1{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--text-primary);margin-top:2.2rem;line-height:1.3;outline:2px dashed #F59E0B;outline-offset:3px}
+#editor-content h2{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--text-primary);margin-top:2.2rem;margin-bottom:.7rem;padding-bottom:.4rem;border-bottom:2px solid var(--border);line-height:1.3;text-align:left}
+#editor-content h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--text-primary);margin-top:1.8rem;margin-bottom:.55rem;line-height:1.35;text-align:left}
+#editor-content h4{font-size:1.06rem;font-weight:700;color:var(--text-primary);margin-top:1.5rem;margin-bottom:.35rem;text-align:left}
 #editor-content pre{background:#F7F5F0;padding:.75rem 1rem;border-radius:4px;font-family:monospace;font-size:.84rem;overflow-x:auto;line-height:1.55}
-#editor-content table{width:100%;border-collapse:collapse;margin:1rem 0}
-#editor-content th,#editor-content td{border:1px solid var(--border);padding:.45rem .7rem;font-size:.9rem}
-#editor-content th{background:#F7F5F0;font-weight:700}
-#editor-content p{margin-bottom:.65rem}
-#editor-content ul,#editor-content ol{padding-left:1.4rem;margin-bottom:.65rem}
-#editor-content li{margin-bottom:.2rem}
-#editor-content blockquote{border-left:3px solid var(--accent);padding:.42rem .85rem;color:var(--text-secondary);font-style:italic;background:rgba(13,148,136,.04);margin:.65rem 0}
+#editor-content table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.93rem}
+#editor-content th,#editor-content td{border:1px solid var(--border);padding:.6rem .9rem;text-align:left}
+#editor-content th{background:rgba(13,148,136,.07);font-weight:700;color:var(--text-primary)}
+#editor-content ul,#editor-content ol{padding-left:1.65rem}
+#editor-content li{margin-bottom:.45rem}
+#editor-content blockquote{border-left:4px solid var(--accent);padding:.85rem 1.4rem;background:rgba(13,148,136,.05);border-radius:0 8px 8px 0;font-style:italic}
 #editor-content a{color:var(--accent);text-decoration:underline}
-#editor-content strong{font-weight:700}
+#editor-content strong,#editor-content b{font-weight:700;color:var(--text-primary)}
 #editor-content em{font-style:italic}
-#editor-content hr{border:none;border-top:2px solid var(--border);margin:1rem 0}
+#editor-content hr{border:none;border-top:2px solid var(--border);margin:2rem 0}
+#editor-content img{max-width:100%;height:auto;border-radius:6px}
+#editor-content .yk-not{border:1px solid rgba(13,148,136,.28);border-left:4px solid var(--accent);background:rgba(13,148,136,.06);border-radius:0 10px 10px 0;padding:1rem 1.25rem}
+#editor-content .yk-not>*+*{margin-top:.6rem}
+#editor-content .yk-not p{text-align:left}
+#editor-content .yk-not.uyari{border-color:rgba(217,119,6,.35);border-left-color:#D97706;background:rgba(217,119,6,.07)}
+/* Gelişmiş biçim araçları (yazı tipi, punto, renk, hizalama…) varsayılan olarak gizli — standart dışı biçim üretirler */
+.toolbar .tb-adv{display:none}
+.toolbar.show-adv .tb-adv{display:contents}
+.tb-btn.tb-wide{width:auto;padding:0 .5rem;font-size:.72rem;gap:.3rem;font-weight:600}
+.tb-btn.tb-std{color:var(--accent)}
+.tb-btn.on{background:var(--accent-light);color:var(--accent)}
+.tb-paste{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;color:var(--text-muted);padding:0 .4rem;cursor:pointer;user-select:none;white-space:nowrap;height:28px}
+.tb-paste input{accent-color:var(--accent)}
+/* Otomatik kayıt / kurtarma */
+.as-status{font-size:.68rem;color:var(--text-muted)}
+.as-banner{display:none;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.65rem .9rem;margin-bottom:.9rem;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;font-size:.83rem;color:#92400E}
+.as-banner.show{display:flex}
+.as-banner .as-acts{margin-left:auto;display:flex;gap:.4rem}
+.as-banner button{padding:.38rem .75rem;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid #FCD34D;background:#fff;color:#92400E}
+.as-banner button.pri{background:#D97706;border-color:#D97706;color:#fff}
+/* Standart kontrol listesi */
+.std-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.std-list li{display:flex;gap:.5rem;font-size:.78rem;line-height:1.4;color:var(--text-secondary)}
+.std-list li i{margin-top:.15rem;width:13px;flex-shrink:0}
+.std-list li.ok i{color:#059669}
+.std-list li.warn i{color:#D97706}
+.std-list li small{display:block;color:var(--text-muted);font-size:.7rem}
+.std-help{font-size:.72rem;color:var(--text-muted);margin-top:.7rem;line-height:1.5}
+.std-help a{color:var(--accent);text-decoration:underline;cursor:pointer}
+/* Sıralama kaydet çubuğu + mobil sıralama okları */
+#order-bar{display:none;align-items:center;gap:.6rem;padding:.6rem .9rem;margin-bottom:.8rem;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;font-size:.84rem;color:#92400E;flex-wrap:wrap}
+#order-bar.show{display:flex}
+#order-bar .ob-acts{margin-left:auto;display:flex;gap:.4rem}
+.btn-act.mv{display:none}
+/* Mobil: alt sabit yayın çubuğu */
+.ed-mobile-bar{display:none}
+/* Yazı standardı rehberi */
+#std-guide-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:7600;padding:2rem 1rem;overflow-y:auto}
+#std-guide-modal.show{display:flex;align-items:flex-start;justify-content:center}
+.std-guide{padding:1.1rem 1.4rem 1.4rem;font-size:.86rem;line-height:1.65;color:var(--text-secondary);max-height:75vh;overflow-y:auto}
+.std-guide h4{font-size:.9rem;color:var(--text-primary);margin:1.1rem 0 .4rem}
+.std-guide ul,.std-guide ol{padding-left:1.2rem}
+.std-guide li{margin-bottom:.3rem}
+.std-guide b{color:var(--text-primary)}
+.sg-lead{background:var(--accent-light);border-radius:8px;padding:.7rem .9rem;color:var(--text-primary)}
 #html-source{display:none;width:100%;min-height:320px;padding:.95rem;border:none;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.6;color:var(--text-primary);background:#FAFAF8;resize:none}
 .ed-footer{padding:.4rem .95rem;border-top:1px solid var(--border);background:#F9F8F6;font-size:.71rem;color:var(--text-muted);display:flex;gap:1rem;align-items:center}
 .ed-footer-right{margin-left:auto;display:flex;gap:.5rem}
@@ -464,8 +516,33 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
     .editor-grid{grid-template-columns:1fr}
     .editor-side{position:static}
     .tbl-head{display:none}
-    .post-row{grid-template-columns:1fr;gap:.32rem;padding:.85rem 1rem}
+    .post-row{grid-template-columns:1fr;gap:.32rem;padding:.85rem 1rem;cursor:default}
     .pr-actions{justify-content:flex-start}
+    .btn-act{width:36px;height:36px;font-size:.82rem}
+    .btn-act.mv{display:flex}                       /* dokunmatikte sürükle-bırak yok → ↑↓ butonları */
+    /* Editör araç çubuğu: tek satır, yana kaydırılabilir, parmakla basılabilir büyüklükte */
+    .tb-row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .tb-row::-webkit-scrollbar{display:none}
+    .tb-btn,.tb-color-btn{min-width:38px;height:38px;font-size:.9rem;flex-shrink:0}
+    .tb-btn.tb-wide{font-size:.76rem}
+    .tb-sel,.tb-size-inp{height:38px;flex-shrink:0;font-size:16px}
+    .tb-sep,.tb-paste,.tb-color-wrap{flex-shrink:0}
+    #editor-content{font-size:.98rem;padding:.95rem .9rem;min-height:55vh}
+    #editor-content h2{font-size:1.35rem}
+    #editor-content h3{font-size:1.15rem}
+    .ed-footer{flex-wrap:wrap;gap:.5rem}
+    .ed-footer-right{margin-left:0;width:100%}
+    .btn-draft{padding:.45rem .7rem;font-size:.78rem}
+    /* iOS'ta 16px'ten küçük alanlara odaklanınca sayfa yakınlaşır → engelle */
+    .field-input,.field-sel,#search-inp,.fi,.link-field input,.find-field input{font-size:16px}
+    /* Alt sabit yayın çubuğu */
+    #page-editor{padding-bottom:5.5rem}
+    .ed-mobile-bar{display:flex;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+    .ed-mobile-bar button{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem .5rem;border-radius:8px;font-size:.88rem;font-weight:600;border:1px solid var(--border);background:#fff;color:var(--text-secondary)}
+    .ed-mobile-bar button.pri{flex:1.4;background:var(--accent);border-color:var(--accent);color:#fff}
+    .ed-mobile-bar button:disabled{opacity:.6}
+    #toast-wrap{bottom:5.5rem;left:.8rem;right:.8rem}
+    .toast{min-width:0}
 }
 @media(max-width:540px){
     .page{padding:.9rem}
@@ -502,6 +579,49 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
 </div>
 
 <!-- DRAFTS MODAL -->
+<!-- YAZI STANDARDI REHBERİ -->
+<div id="std-guide-modal">
+    <div class="drafts-box" style="max-width:640px">
+        <div class="drafts-bar">
+            <span><i class="fas fa-book-open"></i> Yazı Standardı</span>
+            <button id="std-guide-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="std-guide">
+            <p class="sg-lead">Bu kurallar sitedeki mevcut yazıların incelenmesiyle, en çok kullanılan ve en düzgün görünen yapıdan çıkarıldı. Amaç: her yazının aynı düzende, gece modunda ve telefonda sorunsuz görünmesi.</p>
+            <h4>1. İskelet</h4>
+            <ol>
+                <li><b>Giriş</b> — Ara Başlık. Konuyu ve yazının neyi cevaplayacağını 1–3 paragrafta anlatın.</li>
+                <li><b>1. 2. 3. …</b> — Numaralı Ara Başlıklar (ana bölümler). En az 2 bölüm.</li>
+                <li><b>A. B. C. …</b> — gerekirse Alt Başlık (bölüm içi ayrım).</li>
+                <li><b>Sonuç</b> (veya “Sonuç ve Değerlendirme”) — Ara Başlık. Özet + okuyucuya pratik öneri.</li>
+            </ol>
+            <p>Boş bir yazıda <b>Şablon</b> butonu bu iskeleti hazır ekler.</p>
+            <h4>2. Başlık, özet, görsel</h4>
+            <ul>
+                <li><b>Başlık:</b> 40–120 karakter. Okuyucunun aradığı soruyu içersin (ör. “Emekli Maaşına Haciz Konulabilir mi?”).</li>
+                <li><b>Özet:</b> 150–300 karakter, 2–3 cümle. Ana sayfadaki kartta ve Google'da görünür.</li>
+                <li><b>Kapak görseli:</b> yatay (3:2). Yüklerken otomatik küçültülür.</li>
+                <li><b>Kategori:</b> listeden seçin; yeni kategori gerekiyorsa Ayarlar'dan ekleyin.</li>
+            </ul>
+            <h4>3. Paragraf ve vurgu</h4>
+            <ul>
+                <li>Paragraflar 2–5 cümle; yayında otomatik olarak iki yana yaslanır.</li>
+                <li>Vurgu için yalnızca <b>kalın</b> veya <i>italik</i>. <b>Renk, yazı tipi ve punto kullanmayın</b> — gece modunda okunmaz hale gelir ve yazılar arası tutarlılığı bozar.</li>
+                <li>Kanun metni veya karardan uzun alıntılar → <b>Alıntı</b> butonu.</li>
+                <li>Okuyucuya önemli uyarı/ipucu → <b>Not kutusu</b> butonu (ⓘ).</li>
+                <li>Sayılabilir öğeler (belgeler, adımlar) → madde veya numaralı liste.</li>
+            </ul>
+            <h4>4. Atıf biçimi (mevcut yazılardaki baskın kullanım)</h4>
+            <ul>
+                <li>Karar: <i>Yargıtay 12. Hukuk Dairesinin 15.03.2012 tarihli, 2011/21445 E., 2012/8120 K. sayılı kararı</i></li>
+                <li>Mevzuat: ilk geçişte tam ad — <i>2004 sayılı İcra ve İflas Kanunu (İİK)</i>, sonra kısaltma — <i>İİK'nun 89/1. maddesi</i></li>
+            </ul>
+            <h4>5. Word / ChatGPT'den aktarma</h4>
+            <p>Metni doğrudan yapıştırın: yazı tipi, punto, renk ve boşluk artıkları otomatik temizlenir; “Giriş”, “1. …”, “A. …”, “Sonuç” satırları başlığa çevrilir. Eski bir yazıyı düzenlerken <b>Standarda Uygula</b> aynı temizliği tüm yazıya uygular (Geri Al ile geri alınabilir).</p>
+        </div>
+    </div>
+</div>
+
 <div id="drafts-modal">
     <div class="drafts-box">
         <div class="drafts-bar">
@@ -642,6 +762,22 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
                     <button class="cf-pill active" data-cat="">Tümü</button>
                 </div>
             </div>
+            <div class="as-banner" id="as-resume-bar">
+                <i class="fas fa-life-ring"></i>
+                <span id="as-resume-txt">Yarım kalmış, kaydedilmemiş bir yazı bulundu.</span>
+                <div class="as-acts">
+                    <button class="pri" id="as-resume">Aç ve Devam Et</button>
+                    <button id="as-resume-dismiss">Sil</button>
+                </div>
+            </div>
+            <div id="order-bar">
+                <i class="fas fa-arrows-up-down"></i>
+                <span>Yazı sırası değişti — kaydedilene kadar sitede eski sıra görünür.</span>
+                <div class="ob-acts">
+                    <button class="btn-bulk-clear" id="order-cancel">Vazgeç</button>
+                    <button class="btn-new" id="order-save"><i class="fas fa-save"></i> Sırayı Kaydet</button>
+                </div>
+            </div>
             <div id="bulk-bar">
                 <label class="bulk-sel-all"><input type="checkbox" id="bulk-all"> Tümünü seç</label>
                 <span class="bulk-info" id="bulk-count">0 seçili</span>
@@ -662,6 +798,14 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
             <div class="page-hdr">
                 <h1 class="page-title" id="ed-page-title">Yeni Yazı</h1>
             </div>
+            <div class="as-banner" id="as-banner">
+                <i class="fas fa-life-ring"></i>
+                <span id="as-banner-txt">Kaydedilmemiş bir çalışma bulundu.</span>
+                <div class="as-acts">
+                    <button class="pri" id="as-restore">Geri Yükle</button>
+                    <button id="as-dismiss">Yok Say</button>
+                </div>
+            </div>
             <div class="editor-grid">
                 <div class="editor-col">
                     <div class="card">
@@ -678,95 +822,27 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
                             <button class="tb-src-btn" id="src-btn"><i class="fas fa-code"></i> HTML</button>
                         </div>
                         <div class="toolbar" id="toolbar">
-                            <!-- Satır 1: Yazı tipi & karakter biçimi -->
+                            <!-- Satır 1: Standart araçlar (yazıların %95'i bunlarla yazılır) -->
                             <div class="tb-row">
                                 <button class="tb-btn" title="Geri Al (Ctrl+Z)" data-cmd="undo"><i class="fas fa-undo"></i></button>
                                 <button class="tb-btn" title="İleri Al (Ctrl+Y)" data-cmd="redo"><i class="fas fa-redo"></i></button>
                                 <div class="tb-sep"></div>
-                                <select class="tb-sel tb-sel-font" id="font-family-sel" title="Yazı Tipi">
-                                    <option value="">— Yazı Tipi —</option>
-                                    <optgroup label="Sans-Serif">
-                                        <option value="Inter, sans-serif">Inter</option>
-                                        <option value="Arial, sans-serif">Arial</option>
-                                        <option value="'Helvetica Neue', Helvetica, sans-serif">Helvetica</option>
-                                        <option value="Verdana, sans-serif">Verdana</option>
-                                        <option value="Tahoma, sans-serif">Tahoma</option>
-                                        <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
-                                        <option value="'Century Gothic', sans-serif">Century Gothic</option>
-                                        <option value="Calibri, sans-serif">Calibri</option>
-                                        <option value="'Open Sans', sans-serif">Open Sans</option>
-                                        <option value="Roboto, sans-serif">Roboto</option>
-                                        <option value="Montserrat, sans-serif">Montserrat</option>
-                                        <option value="'Gill Sans', 'Gill Sans MT', sans-serif">Gill Sans</option>
-                                    </optgroup>
-                                    <optgroup label="Serif">
-                                        <option value="Georgia, serif">Georgia</option>
-                                        <option value="'Times New Roman', Times, serif">Times New Roman</option>
-                                        <option value="Garamond, serif">Garamond</option>
-                                        <option value="'Palatino Linotype', Palatino, serif">Palatino</option>
-                                        <option value="'Book Antiqua', Palatino, serif">Book Antiqua</option>
-                                        <option value="'Bookman Old Style', serif">Bookman Old Style</option>
-                                        <option value="Baskerville, 'Baskerville Old Face', serif">Baskerville</option>
-                                        <option value="Cambria, serif">Cambria</option>
-                                        <option value="Merriweather, serif">Merriweather</option>
-                                        <option value="Lora, serif">Lora</option>
-                                        <option value="'Crimson Text', serif">Crimson Text</option>
-                                        <option value="'Playfair Display', serif">Playfair Display</option>
-                                    </optgroup>
-                                    <optgroup label="Monospace">
-                                        <option value="'Courier New', Courier, monospace">Courier New</option>
-                                        <option value="Consolas, 'Courier New', monospace">Consolas</option>
-                                    </optgroup>
+                                <select class="tb-sel" id="fmt-sel" title="Paragraf Biçimi">
+                                    <option value="">Biçim</option>
+                                    <option value="p">Normal paragraf</option>
+                                    <option value="h2">Ara Başlık (1. 2. 3.)</option>
+                                    <option value="h3">Alt Başlık (A. B. C.)</option>
+                                    <option value="h4">Küçük Başlık</option>
                                 </select>
-                                <input type="number" class="tb-size-inp" id="font-size-inp" min="8" max="96" value="16" title="Yazı Boyutu (pt)">
                                 <div class="tb-sep"></div>
                                 <button class="tb-btn" title="Kalın (Ctrl+B)" data-cmd="bold"><i class="fas fa-bold"></i></button>
                                 <button class="tb-btn" title="İtalik (Ctrl+I)" data-cmd="italic"><i class="fas fa-italic"></i></button>
-                                <button class="tb-btn" title="Altı Çizili (Ctrl+U)" data-cmd="underline"><i class="fas fa-underline"></i></button>
-                                <button class="tb-btn" title="Üstü Çizili" data-cmd="strikeThrough"><i class="fas fa-strikethrough"></i></button>
-                                <button class="tb-btn" title="Üst Simge" data-cmd="superscript"><i class="fas fa-superscript"></i></button>
-                                <button class="tb-btn" title="Alt Simge" data-cmd="subscript"><i class="fas fa-subscript"></i></button>
                                 <div class="tb-sep"></div>
-                                <div class="tb-color-wrap" title="Yazı Rengi">
-                                    <button class="tb-color-btn" id="btn-forecolor" onmousedown="saveEdRange()" onclick="document.getElementById('inp-forecolor').click()">
-                                        <span class="tb-color-icon"><i class="fas fa-font"></i></span>
-                                        <span class="tb-color-bar" id="forecolor-bar" style="background:#1A2B3C"></span>
-                                    </button>
-                                    <input type="color" id="inp-forecolor" class="tb-color-inp" value="#1A2B3C">
-                                </div>
-                                <div class="tb-color-wrap" title="Vurgu Rengi">
-                                    <button class="tb-color-btn" id="btn-hicolor" onmousedown="saveEdRange()" onclick="document.getElementById('inp-hicolor').click()">
-                                        <span class="tb-color-icon"><i class="fas fa-highlighter"></i></span>
-                                        <span class="tb-color-bar" id="hicolor-bar" style="background:#FEF08A"></span>
-                                    </button>
-                                    <input type="color" id="inp-hicolor" class="tb-color-inp" value="#FEF08A">
-                                </div>
-                                <div class="tb-sep"></div>
-                                <button class="tb-btn" type="button" title="Tüm biçimi temizle → 12pt Arial, düzgün başlıklar" id="btn-deepclean"><i class="fas fa-broom"></i></button>
-                            </div>
-                            <!-- Satır 2: Paragraf & Ekle -->
-                            <div class="tb-row">
-                                <select class="tb-sel" id="fmt-sel" title="Paragraf Biçimi">
-                                    <option value="">Biçim</option>
-                                    <option value="h1">Başlık 1</option>
-                                    <option value="h2">Başlık 2</option>
-                                    <option value="h3">Başlık 3</option>
-                                    <option value="p">Normal</option>
-                                    <option value="pre">Sabit Genişlik</option>
-                                </select>
-                                <div class="tb-sep"></div>
-                                <button class="tb-btn" title="Sola Hizala" data-cmd="justifyLeft"><i class="fas fa-align-left"></i></button>
-                                <button class="tb-btn" title="Ortala" data-cmd="justifyCenter"><i class="fas fa-align-center"></i></button>
-                                <button class="tb-btn" title="Sağa Hizala" data-cmd="justifyRight"><i class="fas fa-align-right"></i></button>
-                                <button class="tb-btn" title="İki Yana Yasla" data-cmd="justifyFull"><i class="fas fa-align-justify"></i></button>
-                                <div class="tb-sep"></div>
+                                <button class="tb-btn" title="Not / Önemli kutusu" id="btn-callout"><i class="fas fa-circle-info"></i></button>
+                                <button class="tb-btn" title="Alıntı (kanun metni, karar alıntısı)" id="btn-quote"><i class="fas fa-quote-left"></i></button>
                                 <button class="tb-btn" title="Madde Listesi" data-cmd="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
                                 <button class="tb-btn" title="Numaralı Liste" data-cmd="insertOrderedList"><i class="fas fa-list-ol"></i></button>
-                                <button class="tb-btn" title="Girintiyi Artır" data-cmd="indent"><i class="fas fa-indent"></i></button>
-                                <button class="tb-btn" title="Girintiyi Azalt" data-cmd="outdent"><i class="fas fa-outdent"></i></button>
-                                <div class="tb-sep"></div>
-                                <button class="tb-btn" title="Alıntı" id="btn-quote"><i class="fas fa-quote-left"></i></button>
-                                <button class="tb-btn" title="Yatay Çizgi" data-cmd="insertHorizontalRule"><i class="fas fa-minus"></i></button>
+                                <button class="tb-btn" title="Link" id="btn-link"><i class="fas fa-link"></i></button>
                                 <div class="tb-color-wrap" style="position:relative">
                                     <button class="tb-btn" title="Tablo Ekle" id="btn-table"><i class="fas fa-table"></i></button>
                                     <div id="table-picker">
@@ -774,17 +850,93 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
                                         <div class="tg-label" id="tg-label">1 × 1</div>
                                     </div>
                                 </div>
-                                <button class="tb-btn" title="Link" id="btn-link"><i class="fas fa-link"></i></button>
-                                <button class="tb-btn" title="Satır İçi Kod" id="btn-code"><i class="fas fa-code"></i></button>
+                                <button class="tb-btn" title="Yatay Çizgi" data-cmd="insertHorizontalRule"><i class="fas fa-minus"></i></button>
                                 <div class="tb-sep"></div>
-                                <button class="tb-btn" title="Bul &amp; Değiştir (Ctrl+H)" id="btn-find" style="width:auto;padding:0 .45rem;font-size:.71rem"><i class="fas fa-search"></i> Bul</button>
+                                <!-- Gelişmiş: standart dışı biçimler (satır içi stil üretir) -->
+                                <span class="tb-adv">
+                                    <button class="tb-btn" title="Altı Çizili (Ctrl+U)" data-cmd="underline"><i class="fas fa-underline"></i></button>
+                                    <button class="tb-btn" title="Üstü Çizili" data-cmd="strikeThrough"><i class="fas fa-strikethrough"></i></button>
+                                    <button class="tb-btn" title="Üst Simge" data-cmd="superscript"><i class="fas fa-superscript"></i></button>
+                                    <button class="tb-btn" title="Alt Simge" data-cmd="subscript"><i class="fas fa-subscript"></i></button>
+                                    <div class="tb-sep"></div>
+                                    <button class="tb-btn" title="Sola Hizala" data-cmd="justifyLeft"><i class="fas fa-align-left"></i></button>
+                                    <button class="tb-btn" title="Ortala" data-cmd="justifyCenter"><i class="fas fa-align-center"></i></button>
+                                    <button class="tb-btn" title="Sağa Hizala" data-cmd="justifyRight"><i class="fas fa-align-right"></i></button>
+                                    <button class="tb-btn" title="İki Yana Yasla" data-cmd="justifyFull"><i class="fas fa-align-justify"></i></button>
+                                    <button class="tb-btn" title="Girintiyi Artır" data-cmd="indent"><i class="fas fa-indent"></i></button>
+                                    <button class="tb-btn" title="Girintiyi Azalt" data-cmd="outdent"><i class="fas fa-outdent"></i></button>
+                                    <div class="tb-sep"></div>
+                                    <select class="tb-sel tb-sel-font" id="font-family-sel" title="Yazı Tipi">
+                                        <option value="">— Yazı Tipi —</option>
+                                        <optgroup label="Sans-Serif">
+                                            <option value="Inter, sans-serif">Inter</option>
+                                            <option value="Arial, sans-serif">Arial</option>
+                                            <option value="'Helvetica Neue', Helvetica, sans-serif">Helvetica</option>
+                                            <option value="Verdana, sans-serif">Verdana</option>
+                                            <option value="Tahoma, sans-serif">Tahoma</option>
+                                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                                            <option value="'Century Gothic', sans-serif">Century Gothic</option>
+                                            <option value="Calibri, sans-serif">Calibri</option>
+                                            <option value="'Open Sans', sans-serif">Open Sans</option>
+                                            <option value="Roboto, sans-serif">Roboto</option>
+                                            <option value="Montserrat, sans-serif">Montserrat</option>
+                                            <option value="'Gill Sans', 'Gill Sans MT', sans-serif">Gill Sans</option>
+                                        </optgroup>
+                                        <optgroup label="Serif">
+                                            <option value="Georgia, serif">Georgia</option>
+                                            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                                            <option value="Garamond, serif">Garamond</option>
+                                            <option value="'Palatino Linotype', Palatino, serif">Palatino</option>
+                                            <option value="'Book Antiqua', Palatino, serif">Book Antiqua</option>
+                                            <option value="'Bookman Old Style', serif">Bookman Old Style</option>
+                                            <option value="Baskerville, 'Baskerville Old Face', serif">Baskerville</option>
+                                            <option value="Cambria, serif">Cambria</option>
+                                            <option value="Merriweather, serif">Merriweather</option>
+                                            <option value="Lora, serif">Lora</option>
+                                            <option value="'Crimson Text', serif">Crimson Text</option>
+                                            <option value="'Playfair Display', serif">Playfair Display</option>
+                                        </optgroup>
+                                        <optgroup label="Monospace">
+                                            <option value="'Courier New', Courier, monospace">Courier New</option>
+                                            <option value="Consolas, 'Courier New', monospace">Consolas</option>
+                                        </optgroup>
+                                    </select>
+                                    <input type="number" class="tb-size-inp" id="font-size-inp" min="8" max="96" value="12" title="Yazı Boyutu (pt)">
+                                    <div class="tb-color-wrap" title="Yazı Rengi">
+                                        <button class="tb-color-btn" id="btn-forecolor" onclick="document.getElementById('inp-forecolor').click()">
+                                            <span class="tb-color-icon"><i class="fas fa-font"></i></span>
+                                            <span class="tb-color-bar" id="forecolor-bar" style="background:#DC2626"></span>
+                                        </button>
+                                        <input type="color" id="inp-forecolor" class="tb-color-inp" value="#DC2626">
+                                    </div>
+                                    <div class="tb-color-wrap" title="Vurgu Rengi">
+                                        <button class="tb-color-btn" id="btn-hicolor" onclick="document.getElementById('inp-hicolor').click()">
+                                            <span class="tb-color-icon"><i class="fas fa-highlighter"></i></span>
+                                            <span class="tb-color-bar" id="hicolor-bar" style="background:#FEF08A"></span>
+                                        </button>
+                                        <input type="color" id="inp-hicolor" class="tb-color-inp" value="#FEF08A">
+                                    </div>
+                                    <button class="tb-btn" title="Satır İçi Kod" id="btn-code"><i class="fas fa-code"></i></button>
+                                    <div class="tb-sep"></div>
+                                </span>
+                                <button class="tb-btn tb-wide" title="Gelişmiş biçim araçları: yazı tipi, punto, renk, hizalama (standart dışı)" id="btn-adv"><i class="fas fa-sliders"></i> Gelişmiş</button>
+                            </div>
+                            <!-- Satır 2: Standart yardımcıları -->
+                            <div class="tb-row">
+                                <button class="tb-btn tb-wide tb-std" title="Standart yazı iskeletini ekle (Giriş, ara başlıklar, Sonuç)" id="btn-template"><i class="fas fa-file-lines"></i> Şablon</button>
+                                <button class="tb-btn tb-wide tb-std" title="Tüm yazıyı standarda çevir: Word/ChatGPT biçim artıklarını temizler, başlıkları düzeltir (geri alınabilir)" id="btn-deepclean"><i class="fas fa-wand-magic-sparkles"></i> Standarda Uygula</button>
+                                <div class="tb-sep"></div>
+                                <label class="tb-paste" title="İşaretliyse Word'deki yazı tipi/punto/renk aynen korunur (standart dışı). İşaretsizken yapıştırılan metin otomatik olarak standarda çevrilir."><input type="checkbox" id="paste-keep"> Yapıştırırken Word biçimini koru</label>
+                                <div class="tb-sep"></div>
+                                <button class="tb-btn tb-wide" title="Bul &amp; Değiştir (Ctrl+H)" id="btn-find"><i class="fas fa-search"></i> Bul</button>
                             </div>
                         </div>
-                        <div id="editor-content" contenteditable="true" data-placeholder="Yazınızı buraya yazın…"></div>
+                        <div id="editor-content" contenteditable="true" spellcheck="true" lang="tr" data-placeholder="Yazınızı buraya yazın veya Word'den yapıştırın… (Boş bir yazıya başlarken üstteki “Şablon” butonu standart iskeleti ekler.)"></div>
                         <textarea id="html-source"></textarea>
                         <div class="ed-footer">
                             <span id="word-count">0 kelime</span>
                             <span id="char-count">0 karakter</span>
+                            <span class="as-status" id="as-status"></span>
                             <div class="ed-footer-right">
                                 <button class="btn-draft" id="btn-save-draft"><i class="fas fa-save"></i> Taslak Olarak Kaydet</button>
                                 <button class="btn-draft" id="btn-open-drafts"><i class="fas fa-inbox"></i> Taslaklar (<span id="draft-count">0</span>)</button>
@@ -810,6 +962,13 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
                                 <label class="field-label" style="margin-bottom:.3rem;display:block">Yayın Tarihi & Saati</label>
                                 <input type="datetime-local" id="inp-scheduled-at" class="field-input">
                             </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-hdr">Standart Kontrol <span id="std-score" style="font-weight:700;text-transform:none;letter-spacing:0"></span></div>
+                        <div class="card-body">
+                            <ul class="std-list" id="std-list"></ul>
+                            <div class="std-help">Uyarılar yayını engellemez. Biçim uyarılarını <a id="std-fix">Standarda Uygula</a> ile tek tıkla düzeltebilirsiniz. Ayrıntılar: <a id="std-guide-open">Yazı Standardı rehberi</a></div>
                         </div>
                     </div>
                     <div class="card">
@@ -856,9 +1015,16 @@ input:checked+.toggle-sl::before{transform:translateX(17px)}
                             <div class="img-upload-progress" id="img-upload-progress">
                                 <div class="spinner"></div> Yükleniyor…
                             </div>
+                            <div class="std-help" style="margin-top:.5rem">Önerilen: yatay (3:2) görsel. Yüklerken otomatik küçültülür ve WebP'ye çevrilir.</div>
                         </div>
                     </div>
                 </div>
+            </div>
+            <!-- Mobil: alt sabit yayın çubuğu (uzun yazının sonuna kaydırmaya gerek kalmaz) -->
+            <div class="ed-mobile-bar" id="ed-mobile-bar">
+                <button type="button" id="mb-preview"><i class="fas fa-eye"></i> Önizle</button>
+                <button type="button" id="mb-draft"><i class="fas fa-save"></i> Taslak</button>
+                <button type="button" class="pri" id="mb-publish"><i class="fas fa-cloud-upload-alt"></i> Yayınla</button>
             </div>
         </div>
 
@@ -1215,23 +1381,51 @@ function resolveImgPath(src) {
     return src.startsWith('http') ? src : '../' + src;
 }
 
-function buildPostHtml(post) {
+// Eski yerel görseller için yanında üretilmiş WebP kopyası (x.png → x.png.webp) vardır.
+// Yeni yüklenen görseller zaten .webp olarak yüklenir.
+function webpOf(src) {
+    if (!src || /^https?:/i.test(src)) return null;
+    if (/^images\/[^?#]+\.(png|jpe?g|jfif)$/i.test(src) || /^(cezahukuku\.jpg|idarehukuku\.jpeg|yazifoto\.jpg)$/.test(src)) return src + '.webp';
+    return null;
+}
+// "9 Eylül 2026" → "2026-09-09"
+function trDateISO(d) {
+    const p = String(d || '').trim().split(' ');
+    const i = MONTHS.indexOf(p[1]);
+    return (p.length === 3 && i > 0) ? `${p[2]}-${String(i).padStart(2,'0')}-${p[0].padStart(2,'0')}` : '';
+}
+// Satır içi yazı tipi/punto/hizalama taşımayan içerik = yeni standarda göre yazılmış içerik
+// (hizalama sayılmaz: tek bir ortalanmış paragraf yazının standart sayılmasını engellemesin)
+function isStdContent(html) { return !/(font-size|font-family|<font[\s>])/i.test(html || ''); }
+
+function buildPostHtml(post, opts) {
+    opts = opts || {};
     const slug     = post.slug || slugify(post.title);
-    const imgSrc   = resolveImgPath(post.image || CAT_IMG[post.category] || DEFAULT_IMG);
+    const rawImg   = post.image || CAT_IMG[post.category] || DEFAULT_IMG;
+    const imgSrc   = resolveImgPath(rawImg);
+    const imgWebp  = webpOf(rawImg);
     const imgMeta  = (post.image || DEFAULT_IMG).startsWith('http')
                      ? (post.image || DEFAULT_IMG)
                      : 'https://yargikalemi.com/' + (post.image || DEFAULT_IMG);
     const pageUrl  = 'https://yargikalemi.com/posts/' + slug + '.html';
     const pageTitle = (post.title || '') + ' — Yargı Kalemi';
+    const iso      = trDateISO(post.date);
+    const bodyCls  = opts.bodyClass || ('post-body' + (isStdContent(post.content) ? ' yk-std' : ''));
     function e(s) {
         return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
+    const js = v => JSON.stringify(v).replace(/</g, '\\u003c');   // <script> içinde güvenli
+    const cover = imgWebp
+        ? `<img class="cover-img" decoding="async" fetchpriority="high" src="../${e(imgWebp)}" alt="${e(post.title)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${e(imgSrc)}'}else{this.remove()}">`
+        : `<img class="cover-img" decoding="async" fetchpriority="high" src="${e(imgSrc)}" alt="${e(post.title)}" onerror="this.remove()">`;
     return `<!DOCTYPE html>
 <html lang="tr" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>${e(post.title)} — Yargı Kalemi</title>
+<script src="../assets/theme.js"><\/script>
 <meta name="description" content="${e(post.excerpt)}">
 <meta property="og:title" content="${e(post.title)}">
 <meta property="og:description" content="${e(post.excerpt)}">
@@ -1248,14 +1442,14 @@ function buildPostHtml(post) {
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": ${JSON.stringify(post.title || '')},
-  "description": ${JSON.stringify(post.excerpt || '')},
-  "image": ${JSON.stringify(imgMeta)},
-  "articleSection": ${JSON.stringify(post.category || '')},
-  "datePublished": "${(()=>{const months={'Ocak':'01','Şubat':'02','Mart':'03','Nisan':'04','Mayıs':'05','Haziran':'06','Temmuz':'07','Ağustos':'08','Eylül':'09','Ekim':'10','Kasım':'11','Aralık':'12'};const p=(post.date||'').split(' ');return p.length===3?p[2]+'-'+(months[p[1]]||'01')+'-'+p[0].padStart(2,'0'):'';})()}",
-  "dateModified": "${(()=>{const months={'Ocak':'01','Şubat':'02','Mart':'03','Nisan':'04','Mayıs':'05','Haziran':'06','Temmuz':'07','Ağustos':'08','Eylül':'09','Ekim':'10','Kasım':'11','Aralık':'12'};const p=(post.date||'').split(' ');return p.length===3?p[2]+'-'+(months[p[1]]||'01')+'-'+p[0].padStart(2,'0'):'';})()}",
+  "headline": ${js(post.title || '')},
+  "description": ${js(post.excerpt || '')},
+  "image": ${js(imgMeta)},
+  "articleSection": ${js(post.category || '')},
+  "datePublished": "${iso}",
+  "dateModified": "${iso}",
   "inLanguage": "tr-TR",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": ${JSON.stringify(pageUrl)} },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": ${js(pageUrl)} },
   "author": { "@type": "Organization", "name": "Yargı Kalemi", "url": "https://yargikalemi.com" },
   "publisher": { "@type": "Organization", "name": "Yargı Kalemi", "logo": { "@type": "ImageObject", "url": "https://yargikalemi.com/logo1.png" } }
 }
@@ -1268,120 +1462,7 @@ function buildPostHtml(post) {
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--bg:#F7F5F0;--bg-card:#fff;--accent:#0D9488;--accent-h:#0F766E;--text:#1A2B3C;--text2:#4A5568;--text3:#8896A4;--border:#E0DBD3;--nav-bg:#fff}
-[data-theme="dark"]{--bg:#0D1B2A;--bg-card:#112236;--accent:#2DD4BF;--accent-h:#5EEAD4;--text:#E8E4DC;--text2:#9EB0C2;--text3:#5E7287;--border:#1C3148;--nav-bg:#091524}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{font-size:16px;scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .25s,color .25s}
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-h));z-index:999;transition:width .1s linear}
-#hdr{position:sticky;top:0;z-index:200;background:var(--nav-bg);border-bottom:1px solid var(--border);transition:background .25s,border-color .25s}
-.hdr-in{max-width:900px;margin:0 auto;display:flex;align-items:center;padding:0 1.5rem;height:58px;gap:1rem}
-.back-lnk{display:flex;align-items:center;gap:.5rem;color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none;transition:color .2s}
-.back-lnk:hover{color:var(--accent-h)}
-.back-lnk i{font-size:.78rem}
-.hdr-spacer{flex:1}
-.theme-btn{width:34px;height:34px;border-radius:50%;background:none;border:1.5px solid var(--border);color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem;transition:all .2s}
-.theme-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(13,148,136,.06)}
-.wrap{max-width:760px;margin:0 auto;padding:3rem 1.5rem 5rem}
-.post-cat-badge{display:inline-flex;align-items:center;padding:.28rem .75rem;background:rgba(13,148,136,.1);color:var(--accent);border-radius:99px;font-size:.73rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1.15rem}
-[data-theme="dark"] .post-cat-badge{background:rgba(45,212,191,.12)}
-h1.post-title{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;line-height:1.2;color:var(--text);margin-bottom:1.1rem;letter-spacing:-.01em}
-.post-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;font-size:.82rem;color:var(--text3);padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.75rem}
-.post-meta span{display:flex;align-items:center;gap:.35rem}
-.cover-img{width:100%;max-height:440px;object-fit:cover;border-radius:10px;margin-bottom:2.5rem;display:block;box-shadow:0 8px 32px rgba(0,0,0,.1)}
-.post-body{font-size:1.06rem;line-height:1.9;color:var(--text2);overflow-wrap:break-word;word-break:break-word}
-.post-body>*+*{margin-top:1rem}
-.post-body h2{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--text);margin-top:2.5rem;margin-bottom:.75rem;padding-bottom:.45rem;border-bottom:2px solid var(--border);line-height:1.3}
-.post-body h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--text);margin-top:2rem;margin-bottom:.6rem;line-height:1.35}
-.post-body ul,.post-body ol{padding-left:1.65rem}
-.post-body li{margin-bottom:.45rem}
-.post-body blockquote{border-left:4px solid var(--accent);padding:.85rem 1.4rem;background:rgba(13,148,136,.05);margin:1.75rem 0;border-radius:0 8px 8px 0}
-[data-theme="dark"] .post-body blockquote{background:rgba(45,212,191,.06)}
-.post-body blockquote p{font-style:italic;font-size:1.05rem;color:var(--text2);margin:0}
-.post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.post-body a:hover{color:var(--accent-h)}
-.post-body strong{font-weight:700;color:var(--text)}
-.post-body table{width:100%;border-collapse:collapse;font-size:.93rem;margin:1.5rem 0}
-.post-body th,.post-body td{padding:.6rem .9rem;border:1px solid var(--border);text-align:left}
-.post-body th{background:rgba(13,148,136,.07);font-weight:700;color:var(--text)}
-.post-body img{width:100%;border-radius:6px}
-.post-body hr{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
-.share-wrap{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border)}
-.share-label{font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.9rem}
-.share-row{display:flex;gap:.5rem;flex-wrap:wrap}
-.sbtn{display:inline-flex;align-items:center;gap:.42rem;padding:.5rem .95rem;border-radius:99px;font-size:.81rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Inter',sans-serif}
-.sbtn.tw{background:#1D9BF0;color:#fff}.sbtn.tw:hover{background:#1a8cd8;transform:translateY(-1px)}
-.sbtn.wa{background:#25D366;color:#fff}.sbtn.wa:hover{background:#20b858;transform:translateY(-1px)}
-.sbtn.cp{background:var(--bg-card);color:var(--text2);border:1.5px solid var(--border)}.sbtn.cp:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.copy-ok{font-size:.79rem;color:var(--accent);font-weight:600;margin-top:.6rem;display:none}
-.copy-ok.show{display:block}
-.back-all{display:inline-flex;align-items:center;gap:.5rem;margin-top:2.5rem;padding:.6rem 1.25rem;background:var(--bg-card);border:1.5px solid var(--border);border-radius:99px;color:var(--text2);font-size:.85rem;font-weight:600;text-decoration:none;transition:all .2s}
-.back-all:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-footer{background:var(--nav-bg);border-top:1px solid var(--border);padding:1.6rem 1.5rem;text-align:center;font-size:.79rem;color:var(--text3);line-height:1.7}
-footer a{color:var(--accent);font-weight:600;text-decoration:none}
-#go-top{position:fixed;bottom:1.6rem;right:1.6rem;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:.9rem;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(13,148,136,.35);z-index:100;transition:all .2s}
-#go-top.vis{display:flex}
-#go-top:hover{background:var(--accent-h);transform:translateY(-2px)}
-.qa-sec{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border)}
-.qa-h{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:1.25rem}
-.qa-item{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.05rem 1.25rem;margin-bottom:.9rem}
-.qa-q{display:flex;gap:.55rem;font-weight:600;color:var(--text);margin-bottom:.6rem;line-height:1.6}
-.qa-a{display:flex;gap:.55rem;color:var(--text2);line-height:1.75;white-space:pre-wrap}
-.qa-ico{color:var(--accent);font-weight:800;flex-shrink:0}
-.qa-asker{font-size:.78rem;color:var(--text3);margin-top:.55rem;padding-left:1.3rem}
-.qa-form{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:1.6rem}
-.qa-form-head{background:linear-gradient(135deg,var(--accent) 0%,#0a8279 100%);padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1rem}
-.qa-form-ico{width:50px;height:50px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;color:#fff;flex-shrink:0}
-.qa-form-title{color:#fff;font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;margin:0;line-height:1.3}
-.qa-form-sub{color:rgba(255,255,255,.78);font-size:.81rem;margin-top:.25rem}
-.qa-form-body{padding:1.4rem 1.6rem}
-.qa-form label{display:block;font-size:.83rem;font-weight:600;color:var(--text2);margin-bottom:.35rem}
-.qa-form input,.qa-form textarea{width:100%;padding:.7rem .9rem;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:.92rem;color:var(--text);outline:none;margin-bottom:.9rem;transition:border-color .2s}
-.qa-form input:focus,.qa-form textarea:focus{border-color:var(--accent)}
-.qa-form textarea{resize:vertical;min-height:90px}
-.qa-btn{background:var(--accent);color:#fff;border:none;padding:.7rem 1.5rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s;margin-top:.25rem}
-.qa-btn:hover{background:var(--accent-h)}
-.qa-btn:disabled{opacity:.6;cursor:default}
-.qa-note{font-size:.78rem;color:var(--text3);margin-top:.85rem;display:flex;align-items:center;gap:.4rem}
-/* ── Yorumlar ── */
-.cmts-sec{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
-.cmts-h{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:1.1rem;display:flex;align-items:center;gap:.55rem}
-.cmts-badge{background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;border-radius:99px;padding:.1rem .52rem;vertical-align:middle}
-.cmt-item{display:flex;gap:.9rem;margin-bottom:1.2rem;align-items:flex-start}
-.cmt-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#0a8279 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;flex-shrink:0}
-.cmt-bubble{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:.85rem 1.1rem;flex:1}
-.cmt-meta{font-size:.75rem;color:var(--text3);margin-bottom:.35rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-.cmt-author{font-weight:700;color:var(--text2)}
-.cmt-text{font-size:.93rem;color:var(--text2);line-height:1.72}
-/* ── Interact (Yorum/Soru formu) ── */
-.interact-wrap{margin-top:2.5rem;border:1px solid var(--border);border-radius:14px;overflow:hidden}
-.interact-hd{background:linear-gradient(135deg,var(--accent) 0%,#0a8279 100%);padding:1.3rem 1.6rem;display:flex;align-items:center;gap:.9rem}
-.interact-hd-ico{width:44px;height:44px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex-shrink:0}
-.interact-hd-txt h3{color:#fff;font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700;margin:0}
-.interact-hd-txt p{color:rgba(255,255,255,.75);font-size:.8rem;margin:.15rem 0 0}
-.interact-body{padding:1.4rem 1.6rem;background:var(--bg-card)}
-.itabs{display:flex;gap:.5rem;margin-bottom:1.4rem;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:.28rem}
-.itab{flex:1;padding:.52rem .7rem;border-radius:6px;border:none;background:none;color:var(--text2);font-size:.86rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.4rem}
-.itab.active{background:var(--bg-card);color:var(--accent);box-shadow:0 1px 5px rgba(0,0,0,.09)}
-.ipane{display:none}.ipane.active{display:block}
-.if-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.if-grp{margin-bottom:.85rem}
-.if-lbl{display:block;font-size:.82rem;font-weight:600;color:var(--text2);margin-bottom:.32rem}
-.if-inp{width:100%;padding:.68rem .9rem;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:.92rem;color:var(--text);outline:none;transition:border-color .2s;box-sizing:border-box}
-.if-inp:focus{border-color:var(--accent)}
-.if-ta{resize:vertical;min-height:95px}
-.anon-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem;cursor:pointer;user-select:none;padding:.6rem .7rem;background:var(--bg);border:1px solid var(--border);border-radius:8px}
-.anon-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
-.anon-row span{font-size:.84rem;color:var(--text2);font-weight:500}
-.if-submit{background:var(--accent);color:#fff;border:none;padding:.7rem 1.6rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s;font-family:inherit}
-.if-submit:hover{background:var(--accent-h)}
-.if-submit:disabled{opacity:.6;cursor:default}
-.if-note{font-size:.77rem;color:var(--text3);margin-top:.8rem;display:flex;align-items:flex-start;gap:.4rem;line-height:1.55}
-.if-ok{color:var(--accent);font-weight:700;padding:.6rem 0;font-size:.95rem}
-@media(max-width:640px){.wrap{padding:2rem 1.1rem 3.5rem}h1.post-title{font-size:1.7rem}.post-body{font-size:.98rem}.hdr-in{padding:0 1rem}.qa-h{font-size:1.25rem}.qa-item{padding:.95rem 1.05rem}.if-row{grid-template-columns:1fr}.if-inp,.if-ta{font-size:16px}.interact-hd{padding:1.1rem 1.3rem}.interact-body{padding:1.1rem 1.3rem}.share-row{gap:.45rem}.sbtn{flex:1;justify-content:center}}
-.back-lnk:focus-visible,.theme-btn:focus-visible,.sbtn:focus-visible,.back-all:focus-visible,.itab:focus-visible,.if-submit:focus-visible,.if-inp:focus-visible,#go-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style>
+<link rel="stylesheet" href="../assets/post.css">
 </head>
 <body>
 <div id="prog"></div>
@@ -1400,8 +1481,8 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
       <span><i class="far fa-calendar-alt"></i>&nbsp;${e(post.date)}</span>
       <span><i class="far fa-clock"></i>&nbsp;${e(String(post.readTime))} dk okuma</span>
     </div>
-    <img class="cover-img" decoding="async" src="${imgSrc}" alt="${e(post.title)}" onerror="this.remove()">
-    <div class="post-body">${post.content || '<p>' + e(post.excerpt) + '</p>'}</div>
+    ${cover}
+    <div class="${bodyCls}">${post.content || '<p>' + e(post.excerpt) + '</p>'}</div>
     <div class="share-wrap">
       <div class="share-label">Bu yazıyı paylaş</div>
       <div class="share-row">
@@ -1438,6 +1519,7 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
         <!-- Yorum pane -->
         <div class="ipane" id="ipane-yorum">
           <form id="yorum-form">
+            <input type="text" name="website" class="if-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="anon-row" id="anon-row">
               <input type="checkbox" id="anon-cb" name="anonim">
               <span>Anonim olarak yorum yap</span>
@@ -1446,17 +1528,17 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
               <div class="if-row">
                 <div class="if-grp">
                   <label class="if-lbl">Adınız *</label>
-                  <input class="if-inp" type="text" name="ad" placeholder="Adınız" maxlength="60">
+                  <input class="if-inp" type="text" name="ad" placeholder="Adınız" maxlength="60" autocomplete="given-name">
                 </div>
                 <div class="if-grp">
                   <label class="if-lbl">Soyadınız *</label>
-                  <input class="if-inp" type="text" name="soyad" placeholder="Soyadınız" maxlength="60">
+                  <input class="if-inp" type="text" name="soyad" placeholder="Soyadınız" maxlength="60" autocomplete="family-name">
                 </div>
               </div>
             </div>
             <div class="if-grp">
-              <label class="if-lbl">E-posta * <span style="font-weight:400;color:var(--text3)">(yayımlanmaz)</span></label>
-              <input class="if-inp" type="email" name="email" placeholder="ornek@mail.com" maxlength="120">
+              <label class="if-lbl">E-posta * <span class="opt">(yayımlanmaz)</span></label>
+              <input class="if-inp" type="email" name="email" placeholder="ornek@mail.com" maxlength="120" autocomplete="email">
             </div>
             <div class="if-grp">
               <label class="if-lbl">Yorumunuz *</label>
@@ -1469,14 +1551,15 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
         <!-- Soru pane -->
         <div class="ipane active" id="ipane-soru">
           <form id="soru-form">
+            <input type="text" name="website" class="if-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="if-row">
               <div class="if-grp">
-                <label class="if-lbl">Adınız <span style="font-weight:400;color:var(--text3)">(opsiyonel)</span></label>
-                <input class="if-inp" type="text" name="ad" placeholder="Adınız" maxlength="60">
+                <label class="if-lbl">Adınız <span class="opt">(opsiyonel)</span></label>
+                <input class="if-inp" type="text" name="ad" placeholder="Adınız" maxlength="60" autocomplete="name">
               </div>
               <div class="if-grp">
-                <label class="if-lbl">E-posta <span style="font-weight:400;color:var(--text3)">(opsiyonel)</span></label>
-                <input class="if-inp" type="email" name="email" placeholder="ornek@mail.com" maxlength="120">
+                <label class="if-lbl">E-posta <span class="opt">(opsiyonel)</span></label>
+                <input class="if-inp" type="email" name="email" placeholder="ornek@mail.com" maxlength="120" autocomplete="email">
               </div>
             </div>
             <div class="if-grp">
@@ -1497,117 +1580,9 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   © <span id="footer-year">2025</span> Tüm Hakları Saklıdır
 </footer>
 <button id="go-top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Başa dön"><i class="fas fa-arrow-up"></i></button>
+<script>window.YK_POST={url:${js(pageUrl)},title:${js(pageTitle)},slug:${js(slug)}};<\/script>
+<script src="../assets/post.js" defer><\/script>
 <script data-goatcounter="https://yargikalemi.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>
-<script>
-var PU=${JSON.stringify(pageUrl)},PT=${JSON.stringify(pageTitle)};
-var html=document.documentElement,tb=document.getElementById('theme-btn');
-if(localStorage.getItem('yk_theme')==='dark'){html.dataset.theme='dark';tb.innerHTML='<i class="fas fa-sun"></i>';}
-tb.addEventListener('click',function(){var d=html.dataset.theme==='dark';html.dataset.theme=d?'light':'dark';tb.innerHTML=d?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';localStorage.setItem('yk_theme',d?'light':'dark');});
-var prog=document.getElementById('prog'),gt=document.getElementById('go-top');
-var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();
-window.addEventListener('scroll',function(){var s=window.scrollY,t=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(t>0?(s/t*100):0)+'%';gt.classList.toggle('vis',s>380);},{passive:true});
-function shr(p){var u=encodeURIComponent(PU),t=encodeURIComponent(PT);var m={tw:'https://twitter.com/intent/tweet?text='+t+'&url='+u,wa:'https://wa.me/?text='+encodeURIComponent(PT+' '+PU)};window.open(m[p],'_blank');}
-function cp(){navigator.clipboard.writeText(PU).then(function(){var el=document.getElementById('copy-ok');el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2500);});}
-var POST_SLUG=${JSON.stringify(slug)};
-var QA_ENDPOINT='https://formspree.io/f/xwvjaebn';
-var INBOX_ENDPOINT='https://yk-inbox.yargikalemi.workers.dev/';
-var SUBMIT_ENDPOINT=INBOX_ENDPOINT||QA_ENDPOINT;
-function qaEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function fmtDate(d){try{return new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
-/* Tab geçişi */
-function switchTab(tab,btn){
-  document.querySelectorAll('.itab').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
-  document.querySelectorAll('.ipane').forEach(function(p){p.classList.remove('active');});
-  document.getElementById('ipane-'+tab).classList.add('active');
-}
-/* Anonim toggle */
-document.getElementById('anon-cb').addEventListener('change',function(){
-  document.getElementById('name-fields').style.display=this.checked?'none':'';
-});
-/* Yorumlar + S-C yükle */
-(function(){
-  fetch('../comments.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(all){
-    var mine=(all||[]).filter(function(c){return c.postSlug===POST_SLUG&&c.status!=='pending';});
-    /* Yorumlar */
-    var yorumlar=mine.filter(function(c){return c.type==='yorum';});
-    if(yorumlar.length){
-      var sec=document.getElementById('cmts-sec');
-      sec.style.display='';
-      document.getElementById('cmt-count').textContent=yorumlar.length;
-      document.getElementById('cmts-list').innerHTML=yorumlar.map(function(c){
-        var init=c.anonymous?'?':(c.authorName||'A').charAt(0).toUpperCase();
-        var name=c.anonymous?'Anonim':(c.authorName||'Okuyucu');
-        return '<div class="cmt-item">'+
-          '<div class="cmt-avatar">'+init+'</div>'+
-          '<div class="cmt-bubble">'+
-            '<div class="cmt-meta"><span class="cmt-author">'+qaEsc(name)+'</span><span>·</span><span>'+qaEsc(fmtDate(c.date))+'</span></div>'+
-            '<div class="cmt-text">'+qaEsc(c.text)+'</div>'+
-          '</div>'+
-        '</div>';
-      }).join('');
-    }
-    /* Soru-Cevap */
-    var sorular=mine.filter(function(c){return !c.type||c.type==='soru';});
-    if(sorular.length){
-      document.getElementById('qa-h').style.display='block';
-      document.getElementById('qa-list').innerHTML=sorular.map(function(c){
-        return '<div class="qa-item">'+
-          '<div class="qa-q"><span class="qa-ico">S:</span><span>'+qaEsc(c.question)+'</span></div>'+
-          '<div class="qa-a"><span class="qa-ico">C:</span><span>'+qaEsc(c.answer)+'</span></div>'+
-          (c.askerName?'<div class="qa-asker">— '+qaEsc(c.askerName)+'</div>':'')+
-        '</div>';
-      }).join('');
-    }
-  }).catch(function(){});
-})();
-/* Yorum formu */
-document.getElementById('yorum-form').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var f=ev.target,btn=f.querySelector('.if-submit');
-  var isAnon=document.getElementById('anon-cb').checked;
-  var ad=f.querySelector('[name=ad]')?f.querySelector('[name=ad]').value.trim():'';
-  var soyad=f.querySelector('[name=soyad]')?f.querySelector('[name=soyad]').value.trim():'';
-  var email=f.querySelector('[name=email]').value.trim();
-  var yorum=f.querySelector('[name=yorum]').value.trim();
-  if(!isAnon&&(!ad||!soyad)){alert('Lütfen adınızı ve soyadınızı girin.');return;}
-  if(!email||!email.includes('@')){alert('Lütfen geçerli bir e-posta adresi girin.');return;}
-  if(!yorum){return;}
-  btn.textContent='Gönderiliyor…';btn.disabled=true;
-  var fd=new FormData();
-  fd.append('_subject','Yeni Yorum — '+PT);
-  fd.append('tip','yorum');
-  fd.append('slug',POST_SLUG);
-  fd.append('yazi',PT);
-  fd.append('ad',isAnon?'Anonim':(ad+' '+soyad));
-  fd.append('email',email);
-  fd.append('yorum',yorum);
-  fetch(SUBMIT_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
-    if(r.ok){f.innerHTML='<p class="if-ok">✓ Yorumunuz bize ulaştı, teşekkürler! Değerlendirdikten sonra yazının altında paylaşılacaktır.</p>';}
-    else{throw new Error();}
-  }).catch(function(){btn.textContent='Yorum Gönder';btn.disabled=false;alert('Bir hata oluştu, lütfen tekrar deneyin.');});
-});
-/* Soru formu */
-document.getElementById('soru-form').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var f=ev.target,btn=f.querySelector('.if-submit');
-  var soru=f.querySelector('[name=soru]').value.trim();
-  if(!soru){return;}
-  btn.textContent='Gönderiliyor…';btn.disabled=true;
-  var fd=new FormData();
-  fd.append('_subject','Yeni Soru — '+PT);
-  fd.append('tip','soru');
-  fd.append('slug',POST_SLUG);
-  fd.append('yazi',PT);
-  fd.append('ad',f.querySelector('[name=ad]').value.trim());
-  fd.append('email',f.querySelector('[name=email]').value.trim());
-  fd.append('soru',soru);
-  fetch(SUBMIT_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
-    if(r.ok){f.innerHTML='<p class="if-ok">✓ Sorunuz bize ulaştı, teşekkürler! Uygun görülürse yanıtıyla birlikte bu sayfada paylaşılacaktır.</p>';}
-    else{throw new Error();}
-  }).catch(function(){btn.textContent='Soru Gönder';btn.disabled=false;alert('Bir hata oluştu, lütfen tekrar deneyin.');});
-});
-<\/script>
 </body>
 </html>`;
 }
@@ -1635,6 +1610,15 @@ async function savePostPage(post) {
 
 // Sitemap.xml'i tüm yayınlanmış yazılarla güncelle (SEO)
 async function saveSitemap() {
+    const xml = buildSitemapXml();
+    const url = `https://api.github.com/repos/${GH_REPO}/contents/sitemap.xml`;
+    const getRes = await fetch(url, { headers: ghH() });
+    const sha = getRes.ok ? (await getRes.json()).sha : undefined;
+    const body = { message: 'Sitemap güncellendi', content: b64Enc(xml) };
+    if (sha) body.sha = sha;
+    await fetch(url, { method: 'PUT', headers: ghH(), body: JSON.stringify(body) });
+}
+function buildSitemapXml() {
     const base  = 'https://yargikalemi.com';
     const today = new Date().toISOString().slice(0, 10);
     const now   = new Date();
@@ -1645,13 +1629,7 @@ async function saveSitemap() {
         urls.push(`  <url><loc>${base}/posts/${p.slug}.html</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`);
     }
     urls.push(`  <url><loc>${base}/yasal.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>`);
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
-    const url = `https://api.github.com/repos/${GH_REPO}/contents/sitemap.xml`;
-    const getRes = await fetch(url, { headers: ghH() });
-    const sha = getRes.ok ? (await getRes.json()).sha : undefined;
-    const body = { message: 'Sitemap güncellendi', content: b64Enc(xml) };
-    if (sha) body.sha = sha;
-    await fetch(url, { method: 'PUT', headers: ghH(), body: JSON.stringify(body) });
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 async function deletePostPage(slug) {
@@ -1695,6 +1673,8 @@ let customHash = '';
 let dragSrcIdx = null;
 let loadedDraftId = null;
 let selectedIds = new Set();
+let orderDirty  = false;     // sürükle-bırak ile sıra değişti ama henüz kaydedilmedi
+let editingSlug = null;      // düzenlenen yazının kalıcı kimliği (id sıra numarası olduğu için kayabilir)
 
 // ════════════════════════════════════════════
 // SHA-256
@@ -1854,6 +1834,7 @@ async function launchApp() {
             : (editingId ? '<i class="fas fa-save"></i> Kaydet' : '<i class="fas fa-cloud-upload-alt"></i> Yayınla');
     });
     migrateOldDraft();
+    updateResumeBar();          // yarım kalmış (otomatik kaydedilmiş) yazı varsa hatırlat
     updateDraftCount();
     updateTrashBadge();
     try {
@@ -1943,14 +1924,112 @@ document.getElementById('rebuild-pages-btn').addEventListener('click', async () 
 // GITHUB API
 // ════════════════════════════════════════════
 function ghH() { return { 'Authorization': `token ${GH_TOKEN}`, 'Content-Type': 'application/json' }; }
+const GH_BRANCH = 'main';
+function ghApi(path, opts) {
+    opts = opts || {};
+    return fetch(`https://api.github.com/repos/${GH_REPO}${path}`,
+        { ...opts, headers: { ...ghH(), 'Accept': 'application/vnd.github+json' } });
+}
+
+// Contents API yanıtından dosya metnini çıkar.
+// ÖNEMLİ: Contents API 1 MB'ı aşan dosyalarda "content" alanını BOŞ döndürür (encoding:"none").
+// posts.json ve trash.json büyüdükçe bu sınırı geçecek; o durumda içerik Git Blob API'den
+// (100 MB'a kadar destekler) okunur. Böylece panel büyüyen dosyalarda kilitlenmez.
+async function ghText(d) {
+    if (d && d.content && d.encoding === 'base64') return b64Dec(d.content.replace(/\n/g, ''));
+    if (!d || !d.sha) throw new Error('Dosya içeriği okunamadı');
+    const r = await ghApi(`/git/blobs/${d.sha}`);
+    if (!r.ok) throw new Error(`Blob HTTP ${r.status}`);
+    const b = await r.json();
+    return b64Dec(String(b.content || '').replace(/\n/g, ''));
+}
+
+// ── Birden çok dosyayı TEK commit'te yaz (Git Data API) ──
+// Eskiden yazı kaydı 3 ayrı commit'ti (sayfa + posts.json + sitemap): yarıda kesilirse site tutarsız
+// kalıyor, her commit ayrı bir GitHub Pages derlemesi tetikliyordu. Artık tek, atomik commit.
+// files: [{path, content}]  (content: null → dosyayı sil)
+// expect: {'posts.json': beklenenSha} → bu arada başka cihazdan değiştirildiyse ÜZERİNE YAZMAZ.
+class GhConflict extends Error {}
+async function ghCommit(files, message, expect) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+        const refR = await ghApi(`/git/ref/heads/${GH_BRANCH}`);
+        if (!refR.ok) throw new Error(`ref HTTP ${refR.status}`);
+        const head = (await refR.json()).object.sha;
+        const cR = await ghApi(`/git/commits/${head}`);
+        if (!cR.ok) throw new Error(`commit HTTP ${cR.status}`);
+        const baseTree = (await cR.json()).tree.sha;
+        if (expect && Object.keys(expect).length) {
+            const lR = await ghApi(`/contents/?ref=${head}`);
+            if (!lR.ok) throw new Error(`liste HTTP ${lR.status}`);
+            const list = await lR.json();
+            for (const [p, sha] of Object.entries(expect)) {
+                const cur = Array.isArray(list) && list.find(x => x.path === p);
+                if (sha && cur && cur.sha !== sha) throw new GhConflict(`${p} bu arada başka bir cihazdan değiştirilmiş`);
+            }
+        }
+        const tree = files.map(f => f.content === null
+            ? { path: f.path, mode: '100644', type: 'blob', sha: null }
+            : { path: f.path, mode: '100644', type: 'blob', content: f.content });
+        const tR = await ghApi('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: baseTree, tree }) });
+        if (!tR.ok) throw new Error(`tree HTTP ${tR.status}`);
+        const t = await tR.json();
+        const ncR = await ghApi('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
+        if (!ncR.ok) throw new Error(`commit HTTP ${ncR.status}`);
+        const nc = await ncR.json();
+        const upR = await ghApi(`/git/refs/heads/${GH_BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha, force: false }) });
+        if (upR.ok) {
+            const shas = {};
+            (t.tree || []).forEach(x => { shas[x.path] = x.sha; });
+            return shas;
+        }
+        // 422/409: bu sırada başka bir commit geldi → güncel duruma göre yeniden dene
+        if (upR.status === 422 || upR.status === 409) { await new Promise(r => setTimeout(r, 400 + attempt * 600)); continue; }
+        throw new Error(`ref güncelleme HTTP ${upR.status}`);
+    }
+    throw new Error('GitHub şu an meşgul, lütfen tekrar deneyin');
+}
+
+// posts.json'un güncel sha'sını içeriği indirmeden öğren (kök klasör listesi küçüktür)
+async function refreshPostsSha() {
+    const r = await ghApi('/contents/');
+    if (!r.ok) return;
+    const e = (await r.json()).find(x => x.path === 'posts.json');
+    if (e) postsSHA = e.sha;
+}
+
+// Yazı değişikliklerini yayınla: posts.json + sitemap + (varsa) yazı sayfası + (varsa) silinen sayfalar → TEK commit.
+// Tek-commit yolu herhangi bir nedenle çalışmazsa (ör. token izni) eski, dosya-dosya yönteme düşer.
+async function publishPosts(msg, opts) {
+    opts = opts || {};
+    renumber(allPosts);
+    const files = [];
+    if (opts.page) files.push({ path: `posts/${opts.page.slug}.html`, content: buildPostHtml(opts.page) });
+    files.push({ path: 'posts.json', content: JSON.stringify(allPosts, null, 2) });
+    files.push({ path: 'sitemap.xml', content: buildSitemapXml() });
+    (opts.deleteSlugs || []).forEach(s => files.push({ path: `posts/${s}.html`, content: null }));
+    try {
+        const shas = await ghCommit(files, msg, { 'posts.json': postsSHA });
+        if (shas['posts.json']) postsSHA = shas['posts.json']; else await refreshPostsSha();
+        orderDirty = false; updateOrderBar();
+        return;
+    } catch (e) {
+        if (e instanceof GhConflict) throw new Error('Yazılar bu arada başka bir cihazdan güncellenmiş. Liste yenilendi; değişikliğiniz editörde ve otomatik kayıtta duruyor — tekrar kaydedin.');
+        console.warn('Tek commit yolu başarısız, dosya-dosya yönteme geçiliyor:', e);
+    }
+    if (opts.page) await savePostPage(opts.page);
+    await savePosts(msg);
+    for (const s of (opts.deleteSlugs || [])) { try { await deletePostPage(s); } catch (_) {} }
+    saveSitemap().catch(() => {});
+}
 
 async function loadPosts() {
     try {
         const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/posts.json`, { headers: ghH() });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        allPosts = JSON.parse(b64Dec(data.content.replace(/\n/g,'')));
+        allPosts = JSON.parse(await ghText(data));
         postsSHA = data.sha;
+        orderDirty = false; updateOrderBar();
         renderList();
     } catch(e) {
         document.getElementById('posts-list').innerHTML =
@@ -1969,10 +2048,38 @@ async function savePosts(msg) {
     if (!res.ok) { const d = await res.json().catch(()=>({})); throw new Error(d.message || `HTTP ${res.status}`); }
     const d = await res.json();
     postsSHA = d.content.sha;
+    orderDirty = false; updateOrderBar();     // kaydedilen liste mevcut sırayı da içerir
+}
+
+// Telefon fotoğrafları 4–8 MB olabiliyor. Yüklemeden önce en fazla 1600px'e küçült ve WebP'ye çevir
+// (desteklenmezse JPEG). Sonuç orijinalden büyükse orijinali yükle. GIF/SVG'ye dokunma.
+async function compressImage(file) {
+    const raster = /^image\/(jpeg|png|webp|heic|heif|bmp)$/i.test(file.type) || /\.(jpe?g|jfif|png|webp|heic|heif|bmp)$/i.test(file.name);
+    if (!raster || /gif|svg/i.test(file.type)) return file;
+    try {
+        const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const MAX = 1600, scale = Math.min(1, MAX / Math.max(bmp.width, 1));
+        const w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(bmp, 0, 0, w, h);
+        if (bmp.close) bmp.close();
+        const toBlob = (type, q) => new Promise(res => cv.toBlob(res, type, q));
+        const base = (file.name.replace(/\.[^.]+$/, '') || 'gorsel').slice(0, 60);
+        let blob = await toBlob('image/webp', 0.82);
+        if (blob && blob.type === 'image/webp' && blob.size < file.size) return new File([blob], base + '.webp', { type: 'image/webp' });
+        if (!/png/i.test(file.type)) {                       // PNG'nin şeffaflığı JPEG'de kaybolur
+            blob = await toBlob('image/jpeg', 0.85);
+            if (blob && blob.size < file.size) return new File([blob], base + '.jpg', { type: 'image/jpeg' });
+        }
+    } catch (e) { console.warn('Görsel sıkıştırılamadı, orijinal yükleniyor:', e); }
+    return file;
 }
 
 // Görsel yükle → images/ klasörüne
 async function uploadImage(file) {
+    const origSize = file.size;
+    file = await compressImage(file);
+    if (file.size < origSize) console.info(`Görsel ${(origSize/1024|0)} KB → ${(file.size/1024|0)} KB`);
     const bytes  = await file.arrayBuffer();
     // Büyük dosyalarda yığın taşmasını önlemek için base64'e parça parça çevir
     const u8     = new Uint8Array(bytes);
@@ -1997,8 +2104,10 @@ async function uploadImage(file) {
 // BASE64
 // ════════════════════════════════════════════
 function b64Enc(str) {
+    // Parça parça çevir: büyük dosyalarda (posts.json) bayt-bayt birleştirme telefonda çok yavaştı
     const bytes = new TextEncoder().encode(str);
-    let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     return btoa(bin);
 }
 function b64Dec(b64) {
@@ -2066,7 +2175,7 @@ async function loadCatsFromGH() {
         const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/categories.json`, { headers: ghH() });
         if (r.ok) {
             const d = await r.json();
-            currentCats = JSON.parse(b64Dec(d.content.replace(/\n/g,'')));
+            currentCats = JSON.parse(await ghText(d));
             catsSHA = d.sha;
         }
     } catch(e) {}
@@ -2189,6 +2298,8 @@ function renderList() {
             <div class="pr-date">${esc(p.date||'—')}</div>
             <div class="pr-time">${p.readTime ? p.readTime+' dk' : '—'}</div>
             <div class="pr-actions">
+                <button class="btn-act mv" title="Yukarı taşı" onclick="movePost('${esc(p.id)}',-1)"><i class="fas fa-arrow-up"></i></button>
+                <button class="btn-act mv" title="Aşağı taşı" onclick="movePost('${esc(p.id)}',1)"><i class="fas fa-arrow-down"></i></button>
                 <button class="btn-act feat ${p.featured?'on':''}" title="${p.featured?'Öne çıkarıldı':'Öne çıkar'}" onclick="toggleFeat('${esc(p.id)}')"><i class="fas fa-star"></i></button>
                 <button class="btn-act edit" title="Düzenle" onclick="openEdit('${esc(p.id)}')"><i class="fas fa-pen"></i></button>
                 <button class="btn-act del" title="Sil" onclick="deletePost('${esc(p.id)}')"><i class="fas fa-trash"></i></button>
@@ -2253,10 +2364,8 @@ document.getElementById('bulk-del').addEventListener('click', () => {
                 allPosts = allPosts.filter(p => !ids.includes(p.id));
                 selectedIds.clear();
                 renderList();
-                await savePosts(`Toplu silindi: ${ids.length} yazı`);
+                await publishPosts(`Toplu silindi: ${ids.length} yazı`, { deleteSlugs: slugs });
                 renderList();
-                for (const s of slugs) { try { await deletePostPage(s); } catch(_){} }
-                saveSitemap().catch(()=>{});
                 toast(`🗑️ ${ids.length} yazı çöp kutusuna taşındı`,'success');
                 updateTrashBadge();
             } catch(e) { toast('Hata: '+e.message,'error'); await loadPosts(); }
@@ -2273,7 +2382,7 @@ async function readTrash() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     let items = [];
-    try { items = JSON.parse(b64Dec(data.content.replace(/\n/g,''))); } catch { items = []; }
+    try { items = JSON.parse(await ghText(data)); } catch { items = []; }
     return { items, sha: data.sha };
 }
 
@@ -2349,8 +2458,7 @@ async function restoreFromTrash(tid) {
         post.slug = generateSlug(post.title, null);  // mevcutlarla çakışmasın
         post.id = '';
         allPosts.push(post);
-        await savePosts(`Geri yüklendi: ${post.title}`);
-        try { await savePostPage(post); } catch(_){}
+        await publishPosts(`Geri yüklendi: ${post.title}`, { page: post });
         items.splice(idx, 1);
         await writeTrash(items, sha, `Çöpten çıkarıldı: ${post.title}`);
         renderTrashList(items);
@@ -2420,15 +2528,37 @@ function initDragDrop() {
             const moved = allPosts.splice(dragSrcIdx, 1)[0];
             allPosts.splice(destIdx, 0, moved);
             dragSrcIdx = null;
+            // Her taşımada ayrı commit atılıyordu (git geçmişinde yüzlerce "Yazı sırası güncellendi").
+            // Artık değişiklikler birikir; "Sırayı Kaydet" ile tek seferde kaydedilir.
+            orderDirty = true; updateOrderBar();
             renderList();
-            try {
-                await savePosts('Yazı sırası güncellendi');
-                renderList();
-                toast('Sıralama kaydedildi', 'success');
-            } catch(e2) { toast('Hata: ' + e2.message, 'error'); await loadPosts(); }
         });
     });
 }
+
+// Dokunmatik ekranlarda sürükle-bırak çalışmaz → ↑↓ butonları
+function movePost(id, dir) {
+    const i = allPosts.findIndex(p => p.id === id), j = i + dir;
+    if (i < 0 || j < 0 || j >= allPosts.length) return;
+    [allPosts[i], allPosts[j]] = [allPosts[j], allPosts[i]];
+    orderDirty = true; updateOrderBar();
+    renderList();
+}
+function updateOrderBar() {
+    const bar = document.getElementById('order-bar');
+    if (bar) bar.classList.toggle('show', orderDirty);
+}
+document.getElementById('order-save').addEventListener('click', async function() {
+    this.disabled = true;
+    try {
+        await publishPosts('Yazı sırası güncellendi');
+        orderDirty = false; updateOrderBar();
+        renderList();
+        toast('Sıralama kaydedildi', 'success');
+    } catch(e) { toast('Hata: ' + e.message, 'error'); await loadPosts(); }
+    finally { this.disabled = false; }
+});
+document.getElementById('order-cancel').addEventListener('click', () => { loadPosts(); });
 
 // ════════════════════════════════════════════
 // POST ACTIONS (liste)
@@ -2454,10 +2584,9 @@ function deletePost(id) {
                 const deletedSlug = post.slug;
                 allPosts = allPosts.filter(p => p.id !== id);
                 renderList();
-                await savePosts(`Silindi: ${post.title}`);
+                // posts.json + sitemap + sayfa silme → tek commit
+                await publishPosts(`Silindi: ${post.title}`, { deleteSlugs: deletedSlug ? [deletedSlug] : [] });
                 renderList();
-                if (deletedSlug) { try { await deletePostPage(deletedSlug); } catch(_){} }
-                saveSitemap().catch(()=>{});
                 toast('🗑️ Çöp kutusuna taşındı','success');
                 updateTrashBadge();
             } catch(e) { toast('Hata: '+e.message,'error'); await loadPosts(); }
@@ -2470,18 +2599,21 @@ function deletePost(id) {
 // ════════════════════════════════════════════
 function openNewPost() {
     editingId = null;
+    editingSlug = null;
     loadedDraftId = null;
     showPage('editor');                 // önce sayfayı görünür yap, sonra alanları boyutlandır
     clearEditor();
     setEdTitle('Yeni Yazı');
     document.getElementById('btn-publish').innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Yayınla';
     requestAnimationFrame(() => { resizeEditorFields(); document.getElementById('inp-title').focus(); });
+    afterEditorOpen();
 }
 
 function openEdit(id) {
     const post = allPosts.find(p => p.id === id);
     if (!post) return;
     editingId = id;
+    editingSlug = post.slug || null;
     loadedDraftId = null;
     showPage('editor');                 // önce görünür yap
     document.getElementById('inp-title').value   = post.title   || '';
@@ -2507,6 +2639,7 @@ function openEdit(id) {
     document.getElementById('btn-publish').innerHTML = '<i class="fas fa-save"></i> Kaydet';
     requestAnimationFrame(resizeEditorFields);
     edDirty = false;   // yeni yüklendi, henüz düzenlenmedi
+    afterEditorOpen();
 }
 
 function clearEditor() {
@@ -2536,9 +2669,17 @@ function setEdTitle(t) {
 // KAYDET
 // ════════════════════════════════════════════
 document.getElementById('btn-publish').addEventListener('click', savePost);
-document.getElementById('btn-cancel-ed').addEventListener('click', () => showPage('posts'));
+document.getElementById('btn-cancel-ed').addEventListener('click', () => {
+    if (!edDirty) { showPage('posts'); return; }
+    showConfirm('Değişiklikler kaydedilmedi',
+        'Editördeki kaydedilmemiş değişiklikler silinecek. Saklamak istiyorsanız önce "Taslak Olarak Kaydet"e basın. Çıkılsın mı?',
+        () => { edDirty = false; clearAutosave(); showPage('posts'); });
+});
 
 async function savePost() {
+    if (document.getElementById('btn-publish').disabled) return;   // çift kayıt (Ctrl+S tekrarı) engeli
+    // "Bul" vurguları (sarı <mark>) yazıya kaydedilmesin
+    document.querySelectorAll('#editor-content mark.fnd').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
     const title    = document.getElementById('inp-title').value.trim();
     const excerpt  = document.getElementById('inp-excerpt').value.trim();
     const content  = sourceMode ? document.getElementById('html-source').value
@@ -2566,8 +2707,12 @@ async function savePost() {
         if (featured) allPosts.forEach(p => { p.featured = false; });
         let target, msg;
         if (editingId) {
-            const idx = allPosts.findIndex(p => p.id === editingId);
-            if (idx === -1) throw new Error('Yazı bulunamadı.');
+            // Yazıyı kalıcı adresiyle (slug) bul: id'ler sıra numarasıdır ve başka cihazdan ekleme/silme
+            // olunca kayar → id ile aramak YANLIŞ yazının üzerine yazmaya yol açabilirdi.
+            let idx = editingSlug ? allPosts.findIndex(p => p.slug === editingSlug) : -1;
+            if (idx === -1 && !editingSlug) idx = allPosts.findIndex(p => p.id === editingId);
+            if (idx === -1) throw new Error('Düzenlenen yazı listede bulunamadı (başka bir cihazdan silinmiş olabilir). İçeriğiniz otomatik kayıtta duruyor.');
+            editingId = allPosts[idx].id;
             const updated = { ...allPosts[idx], title, excerpt, content, category, readTime, date, featured };
             if (image) updated.image = image; else delete updated.image;
             if (scheduledAt) updated.scheduledAt = scheduledAt; else delete updated.scheduledAt;
@@ -2582,15 +2727,13 @@ async function savePost() {
             allPosts.push(post);
             target = post; msg = `Yeni yazı: ${title}`;
         }
-        // Önce yazı sayfasını yaz, sonra posts.json — eşzamanlı commit'ler aynı branch'te
-        // 409 çakışmasına yol açıp sayfanın oluşmamasına neden oluyordu. Sıralı = güvenli.
-        await savePostPage(target);
-        await savePosts(msg);
-        saveSitemap().catch(()=>{});   // sitemap'i arka planda güncelle; yayını engellemesin
+        // Yazı sayfası + posts.json + sitemap → TEK commit (atomik; yarım kalmaz)
+        await publishPosts(msg, { page: target });
 
-        // Yayınlanan taslağı temizle
+        // Yayınlanan taslağı ve otomatik kaydı temizle
         if (loadedDraftId) { removeDraft(loadedDraftId); loadedDraftId = null; }
         edDirty = false;   // kaydedildi → temiz
+        clearAutosave();
 
         toast(editingId ? '✅ Yazı güncellendi' : (scheduledAt ? '📅 Yazı zamanlandı' : '✅ Yazı yayınlandı'),'success');
         renderList();                       // bellekteki güncel veriyle çiz (tekrar indirme yok)
@@ -2654,17 +2797,23 @@ function removeDraft(id) {
 document.getElementById('btn-save-draft').addEventListener('click', () => {
     const data = getDraftData();
     const drafts = getDrafts();
-    if (loadedDraftId) {
-        const ex = drafts.find(d => d.id === loadedDraftId);
-        if (ex) { ex.data = data; ex.name = data.title || ex.name; ex.savedAt = Date.now(); setDrafts(drafts); toast('Taslak güncellendi','info'); updateDraftCount(); return; }
+    if (sourceMode) data.content = document.getElementById('html-source').value;
+    try {
+        if (loadedDraftId) {
+            const ex = drafts.find(d => d.id === loadedDraftId);
+            if (ex) { ex.data = data; ex.name = data.title || ex.name; ex.savedAt = Date.now(); setDrafts(drafts); toast('Taslak güncellendi','info'); updateDraftCount(); clearAutosave(); edDirty = false; return; }
+        }
+        const name = (data.title || '').trim() || ('Taslak ' + new Date().toLocaleString('tr-TR'));
+        const id = Date.now();
+        drafts.unshift({ id, name, savedAt: Date.now(), data });
+        setDrafts(drafts);
+        loadedDraftId = id;
+        updateDraftCount();
+        clearAutosave(); edDirty = false;
+        toast('💾 Taslak kaydedildi (yalnızca bu cihazda)','success');
+    } catch (e) {
+        toast('Taslak kaydedilemedi: tarayıcı depolama alanı dolu. Eski taslakları silin.', 'error');
     }
-    const name = (data.title || '').trim() || ('Taslak ' + new Date().toLocaleString('tr-TR'));
-    const id = Date.now();
-    drafts.unshift({ id, name, savedAt: Date.now(), data });
-    setDrafts(drafts);
-    loadedDraftId = id;
-    updateDraftCount();
-    toast('💾 Taslak kaydedildi','success');
 });
 
 // Taslaklar modalı
@@ -2698,6 +2847,7 @@ function loadDraftById(id) {
     if (!d) return;
     const data = d.data || {};
     editingId = null;                       // taslak yeni yazı olarak açılır
+    editingSlug = null;
     loadedDraftId = id;
     showPage('editor');
     document.getElementById('inp-title').value   = data.title    || '';
@@ -2714,7 +2864,9 @@ function loadDraftById(id) {
     document.getElementById('btn-publish').innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Yayınla';
     document.getElementById('drafts-modal').classList.remove('show');
     requestAnimationFrame(resizeEditorFields);
+    edDirty = false;
     toast('Taslak açıldı','info');
+    afterEditorOpen();
 }
 
 function deleteDraftById(id) {
@@ -2817,6 +2969,35 @@ function previewImg() {
 // ════════════════════════════════════════════
 // EDITOR
 // ════════════════════════════════════════════
+// ── Seçim takibi (TÜM cihazlarda) ─────────────────────────────────────
+// Eskiden seçim yalnızca mouseup/keyup'ta kaydediliyordu; telefonda bunlar tetiklenmediği için
+// "bir kelimeyi seçip punto değiştir" → TÜM yazı değişiyor, link/renk yanlış yere gidiyordu.
+// Artık belge düzeyindeki selectionchange ile editör içindeki son seçim her zaman bilinir.
+let lastEdRange = null;
+document.addEventListener('selectionchange', () => {
+    const ed = document.getElementById('editor-content');
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const r = sel.getRangeAt(0);
+    if (ed.contains(r.commonAncestorContainer)) lastEdRange = r.cloneRange();
+});
+// Editöre odaklan ve son seçimi geri getir (select/input'a dokunmak seçimi kaybettirir)
+function edFocusRestore() {
+    const ed = document.getElementById('editor-content');
+    if (document.activeElement !== ed) {
+        ed.focus();
+        if (lastEdRange && ed.contains(lastEdRange.commonAncestorContainer)) {
+            const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(lastEdRange);
+        }
+    }
+    return ed;
+}
+
+// Araç çubuğu butonlarına basınca editör odağını/seçimini KAYBETMESİN (masaüstü + Android)
+document.getElementById('toolbar').addEventListener('mousedown', e => {
+    if (e.target.closest('.tb-btn, .tb-color-btn')) e.preventDefault();
+});
+
 // ── Genel toolbar butonları (data-cmd)
 document.querySelectorAll('.tb-btn[data-cmd]').forEach(btn => {
     btn.addEventListener('click', () => execCmd(btn.dataset.cmd));
@@ -2825,16 +3006,57 @@ document.querySelectorAll('.tb-btn[data-cmd]').forEach(btn => {
 // ── Paragraf biçimi
 document.getElementById('fmt-sel').addEventListener('change', function() {
     if (!this.value) return;
-    document.getElementById('editor-content').focus();
+    edFocusRestore();
     document.execCommand('formatBlock', false, this.value);
     this.value = ''; onEditorChange();
 });
 
-// ── Alıntı
+// ── Alıntı (tekrar basınca alıntıdan çıkar)
 document.getElementById('btn-quote').addEventListener('click', () => {
-    document.getElementById('editor-content').focus();
-    document.execCommand('formatBlock', false, 'blockquote');
+    edFocusRestore();
+    const sel = window.getSelection();
+    const node = sel && sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    const inQuote = node && node.closest && node.closest('#editor-content blockquote');
+    document.execCommand('formatBlock', false, inQuote ? 'p' : 'blockquote');
     onEditorChange();
+});
+
+// ── Not / Önemli kutusu (standart bileşen: .yk-not)
+document.getElementById('btn-callout').addEventListener('click', () => {
+    edFocusRestore();
+    const sel = window.getSelection();
+    const txt = sel && !sel.isCollapsed ? sel.toString().trim() : '';
+    const safe = (txt || 'Not metnini buraya yazın.').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n+/g,'<br>');
+    document.execCommand('insertHTML', false, `<div class="yk-not"><p><strong>Önemli:</strong> ${safe}</p></div><p><br></p>`);
+    onEditorChange();
+});
+
+// ── Gelişmiş araçlar (yazı tipi, punto, renk, hizalama) — tercih hatırlanır
+(function() {
+    const tb = document.getElementById('toolbar'), btn = document.getElementById('btn-adv');
+    const set = on => { tb.classList.toggle('show-adv', on); btn.classList.toggle('on', on); };
+    set(localStorage.getItem('yk_tb_adv') === '1');
+    btn.addEventListener('click', () => {
+        const on = !tb.classList.contains('show-adv');
+        set(on); localStorage.setItem('yk_tb_adv', on ? '1' : '0');
+        if (on) toast('Gelişmiş araçlar standart dışı biçim üretir (gece modunda/telefonda farklı görünebilir).', 'info');
+    });
+})();
+
+// ── Şablon: standart yazı iskeleti
+const STD_TEMPLATE =
+    '<h2>Giriş</h2><p>Konuyu ve bu yazının hangi soruya cevap verdiğini kısaca anlatın.</p>' +
+    '<h2>1. Birinci ana başlık</h2><p>Paragraf metni…</p>' +
+    '<h3>A. Gerekirse alt başlık</h3><p>Paragraf metni…</p>' +
+    '<h2>2. İkinci ana başlık</h2><p>Paragraf metni…</p>' +
+    '<div class="yk-not"><p><strong>Önemli:</strong> Okuyucunun gözden kaçırmaması gereken pratik bilgi.</p></div>' +
+    '<h2>Sonuç</h2><p>Özet ve okuyucuya pratik öneri.</p>';
+document.getElementById('btn-template').addEventListener('click', () => {
+    const ed = document.getElementById('editor-content');
+    if (sourceMode) { toast('Önce HTML modundan çıkın', 'error'); return; }
+    if (!ed.innerText.trim()) { bulkReplace(STD_TEMPLATE, 'Şablon eklendi'); return; }
+    showConfirm('Şablon ekle', 'Editörde yazı var. Standart iskelet yazının SONUNA eklensin mi? (Geri Al ile geri alınabilir)',
+        () => bulkReplace(ed.innerHTML + STD_TEMPLATE, 'Şablon sona eklendi'));
 });
 
 // ── Link
@@ -2858,25 +3080,26 @@ document.getElementById('btn-code').addEventListener('click', () => {
 let savedRange = null;
 let edDirty = false;   // kaydedilmemiş değişiklik var mı (sayfadan kazara çıkışı önlemek için)
 function saveEdRange() {
-    const sel = window.getSelection();
-    if (sel && sel.rangeCount && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+    if (lastEdRange) savedRange = lastEdRange.cloneRange();
 }
 function restoreEdRange() {
-    if (!savedRange) return false;
     const ed = document.getElementById('editor-content');
+    const r = (lastEdRange && ed.contains(lastEdRange.commonAncestorContainer)) ? lastEdRange : savedRange;
+    if (!r) return false;
     ed.focus();
     const sel = window.getSelection();
     sel.removeAllRanges();
-    sel.addRange(savedRange);
+    sel.addRange(r);
     return !sel.isCollapsed;
 }
 document.getElementById('editor-content').addEventListener('input', onEditorChange);
 document.getElementById('editor-content').addEventListener('keydown', e => {
     if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertHTML', false, '    '); }
+    // "Standarda Uygula", "Şablon", "Tümünü Değiştir" gibi toplu işlemler de Ctrl+Z ile geri alınabilsin
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && tryBulkUndo()) e.preventDefault();
 });
-document.getElementById('editor-content').addEventListener('mouseup', () => { saveEdRange(); syncFontSizeInput(); });
-document.getElementById('editor-content').addEventListener('keyup', () => { saveEdRange(); syncFontSizeInput(); });
-document.getElementById('editor-content').addEventListener('selectionchange', saveEdRange);
+document.getElementById('editor-content').addEventListener('mouseup', syncFontSizeInput);
+document.getElementById('editor-content').addEventListener('keyup', syncFontSizeInput);
 
 // İmlecin/seçimin GERÇEK puntosunu kutuda göster (12pt = 16px; kutu artık 16'da takılı kalmaz)
 function syncFontSizeInput() {
@@ -2891,86 +3114,6 @@ function syncFontSizeInput() {
     const px = parseFloat(getComputedStyle(node).fontSize);
     if (px) inp.value = Math.round(px * 0.75);            // px → pt
 }
-// ══ ORTAK NORMALİZASYON ══════════════════════════════════════════
-// Word/LibreOffice'ten gelen içeriği tek tip 12pt Arial'a çevirir:
-// iç içe punto kademelerini, serif yazı tiplerini, koyu renk artıklarını,
-// boş blokları ve başlığa sıkışmış paragrafları düzeltir.
-// Hem YAPIŞTIRMADA (otomatik) hem "Biçimi Temizle" butonunda kullanılır.
-function normalizeFragment(c) {
-    // Word/Docs artıkları
-    c.querySelectorAll('o\\:p, style, meta, link, script').forEach(el => el.remove());
-
-    // 0) başlık içine sıkışmış bloklar: kısa başlık → düzleştir, uzun → dışarı taşı
-    c.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h => {
-        const blocks = [...h.children].filter(ch => /^(P|DIV|UL|OL|TABLE|BLOCKQUOTE)$/.test(ch.tagName));
-        if (!blocks.length) return;
-        const total = h.textContent.replace(/\s+/g, ' ').trim().length;
-        if (total <= 90) blocks.forEach(b => { while (b.firstChild) b.parentNode.insertBefore(b.firstChild, b); b.remove(); });
-        else { let a = h; blocks.forEach(b => { a.after(b); a = b; }); }
-    });
-
-    // 1) punto/yazı tipi normalize + renk-arkaplan-satır aralığı artıklarını at
-    c.querySelectorAll('font').forEach(f => {
-        if (f.hasAttribute('face')) f.setAttribute('face', 'Arial, sans-serif');
-        f.removeAttribute('size'); f.removeAttribute('color');
-        if (f.style && f.style.fontSize) f.style.fontSize = '12pt';
-    });
-    c.querySelectorAll('[style]').forEach(el => {
-        if (el.style.fontSize) el.style.fontSize = '12pt';
-        if (el.style.fontFamily) el.style.fontFamily = 'Arial, sans-serif';
-        ['color','background-color','background','line-height','margin','padding',
-         'margin-top','margin-bottom','margin-left','margin-right'].forEach(p => el.style.removeProperty(p));
-        if (!el.getAttribute('style') || !el.style.cssText.trim()) el.removeAttribute('style');
-    });
-
-    // 2) uzun sahte başlıklar (>90 karakter aslında paragraftır) → <p>
-    c.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(el => {
-        if (el.textContent.replace(/\s+/g, ' ').trim().length > 90) {
-            const p = document.createElement('p');
-            if (el.getAttribute('align')) p.setAttribute('align', el.getAttribute('align'));
-            while (el.firstChild) p.appendChild(el.firstChild);
-            el.replaceWith(p);
-        }
-    });
-    // 2a) harf alt başlıkları (A. B. C.) → H3 tutarlılığı
-    c.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(el => {
-        const t = el.textContent.replace(/\s+/g, ' ').trim();
-        if (/^[A-EÇ]\.\s/.test(t) && el.tagName !== 'H3') {
-            const h3 = document.createElement('h3');
-            [...el.attributes].forEach(a => h3.setAttribute(a.name, a.value));
-            while (el.firstChild) h3.appendChild(el.firstChild);
-            el.replaceWith(h3);
-        }
-    });
-    // 2b) tüm gövde bloklarına 12pt Arial garanti
-    c.querySelectorAll('p,li,td,th').forEach(el => {
-        el.style.fontSize = '12pt';
-        el.style.fontFamily = 'Arial, sans-serif';
-    });
-    // 3) boş blok/inline temizle
-    let rm = 1, ps = 0;
-    while (rm && ps < 15) {
-        rm = 0; ps++;
-        c.querySelectorAll('h1,h2,h3,h4,h5,h6,p,font,span,b,strong,i,em').forEach(el => {
-            if (!el.textContent.trim() && !el.querySelector('img,table,hr,br')) { el.remove(); rm++; }
-        });
-    }
-    // 4) özniteliksiz span/font aç (iç içe yığını sadeleştir)
-    let uw = 1, p2 = 0;
-    while (uw && p2 < 30) {
-        uw = 0; p2++;
-        c.querySelectorAll('span,font').forEach(el => {
-            const hs = el.getAttribute('style') && el.getAttribute('style').trim();
-            const hf = el.tagName === 'FONT' && (el.getAttribute('face') || el.getAttribute('size') || el.getAttribute('color'));
-            if (!hs && !hf && !el.className) {
-                while (el.firstChild) el.parentNode.insertBefore(el.firstChild, el);
-                el.remove(); uw++;
-            }
-        });
-    }
-    return c;
-}
-
 // ══ WORD'E SADIK YAPIŞTIRMA ══════════════════════════════════════
 // Word panoya HTML + kendi <style> bloğunu koyar. Tarayıcıya yapıştırınca o
 // blok atıldığı için "MsoNormal" gibi sınıflar anlamsızlaşır ve yazı Word'deki
@@ -3088,25 +3231,230 @@ function wordFaithfulHtml(clipboardHtml) {
     }
 }
 
-// Yapıştırma: Word'deki görünüm KORUNUR (otomatik 12pt Arial'a çevirme yok).
-// Tekdüze hale getirmek istersen araç çubuğundaki süpürge butonunu kullan.
+// ══ STANDART DÖNÜŞTÜRÜCÜ ═════════════════════════════════════════
+// Word / Google Docs / ChatGPT / web'den gelen HTML'i yazı standardına çevirir:
+//  • yapı korunur: paragraf, Ara Başlık (h2), Alt Başlık (h3), kalın, italik, link, liste, tablo, alıntı, not kutusu
+//  • atılır: yazı tipi, punto, renk, arka plan, satır aralığı, kenar boşlukları, sınıflar, boş paragraflar
+//  • "Giriş", "1. …", "A. …", "Sonuç" satırları doğru başlık seviyesine getirilir
+// Sonuç satır içi stil taşımaz → gece modunda, telefonda ve tüm yazılarda aynı görünür.
+// Hem yapıştırmada hem "Standarda Uygula" butonunda kullanılır.
+function stdHeadingLevel(text) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (/^(giriş|sonuç|sonuç ve değerlendirme|genel değerlendirme|değerlendirme|kaynakça|kaynaklar)\s*:?$/i.test(t)) return 'H2';
+    if (/^[A-HÇĞ][.)]\s+\S/.test(t)) return 'H3';
+    if (/^(\d{1,2}|[IVX]{1,5})\s?[.)\-–]\s*\S/.test(t)) return 'H2';
+    return null;
+}
+function sanitizeToStandard(html) {
+    const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');   // güvenli: betik çalışmaz
+    const src = doc.body;
+    src.querySelectorAll('style,script,meta,link,title,xml,noscript,iframe,object,embed,svg,canvas,button,input,select,textarea,form,o\\:p').forEach(n => n.remove());
+    const cw = doc.createTreeWalker(src, NodeFilter.SHOW_COMMENT); const cms = [];
+    while (cw.nextNode()) cms.push(cw.currentNode);
+    cms.forEach(c => c.remove());
+    // Word liste işaretleri (<span style="mso-list:Ignore">·</span>) → "• " / "1. "
+    src.querySelectorAll('[style*="mso-list"]').forEach(el => {
+        if (/mso-list:\s*ignore/i.test(el.getAttribute('style') || '')) {
+            const t = el.textContent.replace(/\s+/g, '');
+            el.replaceWith(doc.createTextNode(/^[·•o§▪\-–]$/.test(t) ? '• ' : t + ' '));
+        }
+    });
+
+    const out = document.createElement('div');
+    let removedImg = 0;
+    const CONTAINER = el => el === out || el.tagName === 'BLOCKQUOTE' || (el.tagName === 'DIV' && el.classList.contains('yk-not'));
+    const INLINE_HOLDER = el => /^(P|H2|H3|H4|LI|TD|TH)$/.test(el.tagName);
+    const isBlockSrc = el => /^(P|DIV|H[1-6]|UL|OL|LI|BLOCKQUOTE|TABLE|THEAD|TBODY|TFOOT|TR|TD|TH|HR|PRE|SECTION|ARTICLE|HEADER|FOOTER|MAIN|ASIDE|NAV|FIGURE|FIGCAPTION|ADDRESS|CENTER|DL|DT|DD)$/.test(el.tagName);
+    function holder(dest) {                           // satır içi içerik için bir paragraf bul/oluştur
+        if (INLINE_HOLDER(dest)) return dest;
+        let last = dest.lastElementChild;
+        if (!last || !last.hasAttribute('data-auto')) { last = document.createElement('p'); last.setAttribute('data-auto', ''); dest.appendChild(last); }
+        return last;
+    }
+    function fmt(el, ctx) {
+        const st = el.style || {}, tag = el.tagName, c = { ...ctx };
+        const fw = String(st.fontWeight || '').toLowerCase();
+        if (tag === 'B' || tag === 'STRONG') c.bold = true;
+        if (fw) c.bold = (fw === 'bold' || fw === 'bolder' || parseInt(fw, 10) >= 600);   // Google Docs: <b style="font-weight:normal">
+        if (tag === 'I' || tag === 'EM' || tag === 'CITE') c.ital = true;
+        if (st.fontStyle) c.ital = st.fontStyle === 'italic' || st.fontStyle === 'oblique';
+        const deco = String(st.textDecoration || st.textDecorationLine || '');
+        if (tag === 'U' || /underline/.test(deco)) c.und = true;
+        if (/^(S|STRIKE|DEL)$/.test(tag) || /line-through/.test(deco)) c.strike = true;
+        if (tag === 'SUP' || st.verticalAlign === 'super') c.sup = true;
+        if (tag === 'SUB' || st.verticalAlign === 'sub') c.sub = true;
+        return c;
+    }
+    function wrap(node, ctx) {
+        const w = (tag, n) => { const e = document.createElement(tag); e.appendChild(n); return e; };
+        if (ctx.sup) node = w('sup', node); else if (ctx.sub) node = w('sub', node);
+        if (ctx.strike) node = w('s', node);
+        if (ctx.und) node = w('u', node);
+        if (ctx.ital) node = w('em', node);
+        if (ctx.bold && !ctx.heading) node = w('strong', node);
+        if (ctx.href) { const a = document.createElement('a'); a.href = ctx.href; if (/^https?:/i.test(ctx.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } a.appendChild(node); node = a; }
+        return node;
+    }
+    function kids(srcEl, dest, ctx) { [...srcEl.childNodes].forEach(n => conv(n, dest, ctx)); }
+    function conv(n, dest, ctx) {
+        if (n.nodeType === 3) {
+            let t = n.nodeValue.replace(/ /g, ' ').replace(/[\s\r\n\t]+/g, ' ');
+            if (!t.trim() && !INLINE_HOLDER(dest) && !(dest.lastElementChild && dest.lastElementChild.hasAttribute('data-auto'))) return;
+            holder(dest).appendChild(wrap(document.createTextNode(t), ctx));
+            return;
+        }
+        if (n.nodeType !== 1) return;
+        const tag = n.tagName;
+        if (tag === 'BR') { holder(dest).appendChild(document.createElement('br')); return; }
+        if (tag === 'IMG') {
+            const s = n.getAttribute('src') || '';
+            if (/^(https?:|\/images\/|images\/)/i.test(s)) { const im = document.createElement('img'); im.src = s; im.alt = n.getAttribute('alt') || ''; holder(dest).appendChild(im); }
+            else removedImg++;
+            return;
+        }
+        if (tag === 'A') {
+            const href = (n.getAttribute('href') || '').trim();
+            const ok = /^(https?:|mailto:|tel:|#|\/|\.\.\/|posts\/)/i.test(href);
+            kids(n, dest, ok ? { ...ctx, href } : ctx);
+            return;
+        }
+        if (tag === 'HR') { if (CONTAINER(dest)) dest.appendChild(document.createElement('hr')); return; }
+        if (tag === 'UL' || tag === 'OL') {
+            if (!CONTAINER(dest) && dest.tagName !== 'LI') { kids(n, dest, ctx); return; }
+            const list = document.createElement(tag); dest.appendChild(list);
+            [...n.childNodes].forEach(ch => {
+                if (ch.nodeType === 1 && ch.tagName === 'LI') { const li = document.createElement('li'); list.appendChild(li); kids(ch, li, ctx); }
+                else if (ch.nodeType === 3 && !ch.nodeValue.trim()) { /* boşluk */ }
+                else { let li = list.lastElementChild; if (!li) { li = document.createElement('li'); list.appendChild(li); } conv(ch, li, ctx); }
+            });
+            return;
+        }
+        if (tag === 'LI') {                                // listesiz <li>
+            let list = dest.lastElementChild;
+            if (!CONTAINER(dest)) { kids(n, dest, ctx); return; }
+            if (!list || list.tagName !== 'UL') { list = document.createElement('ul'); dest.appendChild(list); }
+            const li = document.createElement('li'); list.appendChild(li); kids(n, li, ctx); return;
+        }
+        if (tag === 'BLOCKQUOTE' || (tag === 'DIV' && n.classList.contains('yk-not'))) {
+            if (!CONTAINER(dest)) { kids(n, dest, ctx); return; }
+            const b = document.createElement(tag === 'BLOCKQUOTE' ? 'blockquote' : 'div');
+            if (tag === 'DIV') { b.className = 'yk-not' + (n.classList.contains('uyari') ? ' uyari' : ''); }
+            dest.appendChild(b); kids(n, b, ctx); return;
+        }
+        if (tag === 'TABLE') {
+            if (!CONTAINER(dest)) { kids(n, dest, ctx); return; }
+            const rows = [...n.rows];
+            if (!rows.length) return;
+            const table = document.createElement('table'), tbody = document.createElement('tbody');
+            rows.forEach((r, ri) => {
+                const tr = document.createElement('tr');
+                [...r.cells].forEach(cell => {
+                    const isTh = cell.tagName === 'TH' || (ri === 0 && r.parentElement && r.parentElement.tagName === 'THEAD');
+                    const c = document.createElement(isTh ? 'th' : 'td');
+                    ['colspan', 'rowspan'].forEach(a => { const v = cell.getAttribute(a); if (v && v !== '1') c.setAttribute(a, v); });
+                    kids(cell, c, ctx); tr.appendChild(c);
+                });
+                if (ri === 0 && [...tr.children].every(c => c.tagName === 'TH')) { const th = document.createElement('thead'); th.appendChild(tr); table.appendChild(th); }
+                else tbody.appendChild(tr);
+            });
+            table.appendChild(tbody); dest.appendChild(table); return;
+        }
+        if (/^H[1-6]$/.test(tag) || tag === 'P' || isBlockSrc(n)) {
+            const hasBlockKids = [...n.children].some(isBlockSrc);
+            if (hasBlockKids && !/^H[1-6]$/.test(tag)) { kids(n, dest, fmt(n, ctx)); return; }   // kapsayıcı div → aç
+            if (!CONTAINER(dest)) {                    // hücre/madde içinde blok → satır sonu ile düzleştir
+                if (dest.childNodes.length) dest.appendChild(document.createElement('br'));
+                kids(n, dest, fmt(n, ctx)); return;
+            }
+            const lvl = { H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h4', H5: 'h4', H6: 'h4' }[tag] || 'p';
+            const b = document.createElement(lvl); dest.appendChild(b);
+            kids(n, b, lvl === 'p' ? fmt(n, ctx) : { ...fmt(n, ctx), heading: true });
+            return;
+        }
+        kids(n, dest, fmt(n, ctx));                     // span, font, b, i, u … → biçim bağlamını taşı
+    }
+    kids(src, out, {});
+
+    // ── Son düzenlemeler ──
+    const sameInline = (a, b) => a.nodeType === 1 && b && b.nodeType === 1 && a.tagName === b.tagName &&
+        /^(STRONG|EM|U|S|SUP|SUB|A)$/.test(a.tagName) && (a.tagName !== 'A' || a.getAttribute('href') === b.getAttribute('href'));
+    (function merge(root) {                             // <strong>a</strong><strong>b</strong> → <strong>ab</strong>
+        let n = root.firstChild;
+        while (n) {
+            while (n.nodeType === 1) {
+                let nx = n.nextSibling;
+                if (nx && nx.nodeType === 3 && !nx.nodeValue.trim() && sameInline(n, nx.nextSibling)) { n.appendChild(nx); nx = n.nextSibling; }
+                if (!sameInline(n, nx)) break;
+                while (nx.firstChild) n.appendChild(nx.firstChild);
+                nx.remove();
+            }
+            if (n.nodeType === 1) merge(n);
+            n = n.nextSibling;
+        }
+    })(out);
+    out.querySelectorAll('[data-auto]').forEach(e => e.removeAttribute('data-auto'));
+    // blok başı/sonundaki boşluk ve <br>'leri temizle; boş blokları sil
+    out.querySelectorAll('p,h2,h3,h4,li,td,th').forEach(b => {
+        while (b.firstChild && ((b.firstChild.nodeType === 3 && !b.firstChild.nodeValue.trim()) || b.firstChild.nodeName === 'BR')) b.firstChild.remove();
+        while (b.lastChild && ((b.lastChild.nodeType === 3 && !b.lastChild.nodeValue.trim()) || b.lastChild.nodeName === 'BR')) b.lastChild.remove();
+        const tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); const ts = [];
+        while (tw.nextNode()) ts.push(tw.currentNode);
+        if (ts.length) { ts[0].nodeValue = ts[0].nodeValue.replace(/^\s+/, ''); ts[ts.length - 1].nodeValue = ts[ts.length - 1].nodeValue.replace(/\s+$/, ''); }
+    });
+    for (let pass = 0; pass < 3; pass++) {
+        out.querySelectorAll('p,h2,h3,h4,li,blockquote,ul,ol,strong,em,u,s,sup,sub,div.yk-not').forEach(el => {
+            if (!el.textContent.trim() && !el.querySelector('img,br,table,hr')) el.remove();
+        });
+    }
+    // başlık seviyelerini düzelt + uzun "sahte başlıkları" paragrafa çevir + kalın kısa satırları başlığa çevir
+    const retag = (el, tag) => { const n = document.createElement(tag); while (el.firstChild) n.appendChild(el.firstChild); el.replaceWith(n); return n; };
+    const unwrapStrong = el => el.querySelectorAll('strong').forEach(s => { while (s.firstChild) s.parentNode.insertBefore(s.firstChild, s); s.remove(); });
+    out.querySelectorAll('h2,h3,h4').forEach(h => {
+        const t = h.textContent.replace(/\s+/g, ' ').trim();
+        if (t.length > 160) { retag(h, 'p'); return; }
+        const lvl = stdHeadingLevel(t);
+        if (lvl && lvl !== h.tagName && h.tagName !== 'H4') { unwrapStrong(h); retag(h, lvl); } else unwrapStrong(h);
+    });
+    [...out.children].forEach(p => {
+        if (p.tagName !== 'P') return;
+        const t = p.textContent.replace(/\s+/g, ' ').trim();
+        if (!t || t.length > 140) return;
+        const clone = p.cloneNode(true); clone.querySelectorAll('strong').forEach(s => s.remove());
+        const allBold = !clone.textContent.trim() && !!p.querySelector('strong');
+        const lvl = stdHeadingLevel(t);
+        const isIntroOutro = /^(giriş|sonuç|sonuç ve değerlendirme)$/i.test(t.replace(/:$/, ''));
+        if (lvl && (allBold || isIntroOutro) && !/[.;,]$/.test(t)) { unwrapStrong(p); retag(p, lvl); }
+    });
+    return { html: out.innerHTML, removedImg };
+}
+
+// Yapıştırma: varsayılan olarak metin STANDARDA çevrilir (yazı tipi/punto/renk artıkları gelmez).
+// "Word biçimini koru" işaretliyse eski davranış: Word'deki görünüm aynen korunur.
 document.getElementById('editor-content').addEventListener('paste', function(e) {
     e.preventDefault();
     const html = e.clipboardData.getData('text/html');
     const text = e.clipboardData.getData('text/plain');
+    const keep = document.getElementById('paste-keep').checked;
     if (html) {
         let res = null;
-        try { res = wordFaithfulHtml(html); } catch (err) { console.warn('Word filtresi:', err); }
+        try { res = keep ? wordFaithfulHtml(html) : sanitizeToStandard(html); } catch (err) { console.warn('Yapıştırma filtresi:', err); }
         if (res && res.html) {
             document.execCommand('insertHTML', false, res.html);
-            if (res.removedImg) toast(`⚠️ ${res.removedImg} görsel Word'den geldiği için eklenemedi — "Kapak Görseli"nden yükleyin`, 'error');
-        } else {
+            if (res.removedImg) toast(`⚠️ ${res.removedImg} görsel eklenemedi (Word/ekran görüntüsü). Kapak için "Kapak Görseli"nden yükleyin.`, 'error');
+        } else if (res && !res.html && text) {
+            document.execCommand('insertText', false, text);
+        } else if (!res) {
             const div = document.createElement('div'); div.innerHTML = html;
             div.querySelectorAll('o\\:p, style, meta, link, script').forEach(x => x.remove());
-            document.execCommand('insertHTML', false, div.innerHTML);
+            document.execCommand('insertHTML', false, keep ? div.innerHTML : (div.textContent || text));
         }
-    } else {
-        document.execCommand('insertText', false, text);
+    } else if (text) {
+        // Düz metin: boş satırlar paragraf olur (WhatsApp/not uygulamasından yapıştırma)
+        const paras = text.replace(/\r\n?/g, '\n').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+        if (paras.length > 1) {
+            const escT = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+            document.execCommand('insertHTML', false, sanitizeToStandard(paras.map(p => '<p>' + escT(p) + '</p>').join('')).html);
+        } else document.execCommand('insertText', false, text);
     }
     onEditorChange();
 });
@@ -3118,15 +3466,25 @@ document.getElementById('editor-content').addEventListener('paste', function(e) 
 // Ayrıca seçim yoksa TÜM yazıya uygula ("tüm yazı 12 punto" mümkün olsun).
 let edHadSelection = false;
 function captureEdSelection() {
+    // Belge düzeyinde takip edilen son editör seçimini kullan (dokunmatikte de doğru çalışır)
     const ed = document.getElementById('editor-content');
-    const sel = window.getSelection();
-    edHadSelection = !!(sel && sel.rangeCount && !sel.isCollapsed && ed.contains(sel.anchorNode));
-    if (edHadSelection) savedRange = sel.getRangeAt(0).cloneRange();
+    edHadSelection = !!(lastEdRange && !lastEdRange.collapsed && ed.contains(lastEdRange.commonAncestorContainer));
+    if (edHadSelection) savedRange = lastEdRange.cloneRange();
 }
 
 function editorApplyStyle(prop, value, opts) {
     opts = opts || {};
     const ed = document.getElementById('editor-content');
+    captureEdSelection();
+    // Seçim yoksa eskiden SORMADAN tüm yazıya uygulanıyordu (telefonda seçim kaybolunca tüm yazı değişiyordu)
+    if (!(edHadSelection && savedRange) && !opts.confirmed) {
+        showConfirm('Seçim yok', 'Metin seçili değil. Bu biçim TÜM yazıya uygulansın mı? (Geri Al ile geri alınabilir)', () => {
+            const before = ed.innerHTML;
+            editorApplyStyle(prop, value, { ...opts, confirmed: true });
+            bulkUndo = { before, after: ed.innerHTML };
+        });
+        return;
+    }
     const stripNested = (root) => {
         root.querySelectorAll('[style]').forEach(el => {
             el.style.removeProperty(prop);
@@ -3175,17 +3533,15 @@ function editorApplyStyle(prop, value, opts) {
 }
 
 // ── Yazı tipi
-document.getElementById('font-family-sel').addEventListener('mousedown', captureEdSelection);
 document.getElementById('font-family-sel').addEventListener('change', function() {
     if (!this.value) return;
     editorApplyStyle('font-family', this.value, { skipHeadings: true });
     this.value = '';
 });
 
-// ── Yazı boyutu (pt)
-document.getElementById('font-size-inp').addEventListener('mousedown', captureEdSelection);
+// ── Yazı boyutu (pt)  — Enter sadece odağı bırakır; uygulama "change" olayında TEK kez yapılır
 document.getElementById('font-size-inp').addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') { e.preventDefault(); applyFontSize(this.value); this.blur(); }
+    if (e.key === 'Enter') { e.preventDefault(); this.blur(); }
 });
 document.getElementById('font-size-inp').addEventListener('change', function() {
     applyFontSize(this.value);
@@ -3197,23 +3553,192 @@ function applyFontSize(pt) {
     editorApplyStyle('font-size', ptVal + 'pt', { skipHeadings: true });
 }
 
-// ══ Biçimi Temizle (tüm yazı) — karışık kopyala-yapıştır içeriğini tekdüze yapar ══
-// Word/LibreOffice'ten gelen iç içe font-size, Times/serif, boş bloklar, başlığa
-// sıkışmış paragraflar gibi bozuklukları tek tıkla düzeltir → 12pt Arial + düzgün başlık.
-function deepCleanEditorNow() {
+// ══ TOPLU İŞLEMLERİ GERİ ALMA ═══════════════════════════════════
+// innerHTML ile yapılan toplu değişiklikler (Standarda Uygula, Şablon, Tümünü Değiştir) tarayıcının
+// kendi geri-al geçmişine girmez. Son toplu işlemin öncesini saklayıp Geri Al / Ctrl+Z ile geri getiriyoruz.
+let bulkUndo = null;
+function bulkReplace(html, label) {
     const ed = document.getElementById('editor-content');
-    const c = document.createElement('div');
-    c.innerHTML = ed.innerHTML;
-    normalizeFragment(c);              // yapıştırmayla aynı normalizasyon
-    ed.innerHTML = c.innerHTML;
+    const before = ed.innerHTML;
+    ed.innerHTML = html;
+    bulkUndo = { before, after: ed.innerHTML };
     onEditorChange();
-    edDirty = true;
-    toast('✨ Biçim temizlendi — tüm yazı 12pt Arial', 'success');
+    if (label) toast(label + ' — geri almak için Geri Al (Ctrl+Z)', 'success');
 }
-document.getElementById('btn-deepclean').addEventListener('click', () => {
+function tryBulkUndo() {
+    const ed = document.getElementById('editor-content');
+    if (bulkUndo && ed.innerHTML === bulkUndo.after) {
+        ed.innerHTML = bulkUndo.before; bulkUndo = null; onEditorChange();
+        toast('Geri alındı', 'info');
+        return true;
+    }
+    return false;
+}
+
+// ══ STANDARDA UYGULA (tüm yazı) ══════════════════════════════════
+// Eski "Biçimi Temizle" her şeyi satır içi 12pt Arial yapıyordu (gece modu/telefon sorunlarının kaynağı).
+// Artık yazı, yapıştırmadaki standart dönüştürücüden geçirilir: biçim artıkları atılır, yapı korunur.
+function standardizeEditorNow() {
+    const ed = document.getElementById('editor-content');
+    const res = sanitizeToStandard(ed.innerHTML);
+    if (!res.html.trim()) { toast('Dönüştürülecek içerik bulunamadı', 'error'); return; }
+    bulkReplace(res.html, '✨ Yazı standarda çevrildi');
+    edDirty = true;
+}
+function askStandardize() {
     if (sourceMode) { toast('Önce HTML modundan çıkın', 'error'); return; }
-    showConfirm('Biçimi Temizle', 'Tüm yazı 12 punto Arial\'a çevrilecek, karışık biçimler ve boşluklar sadeleştirilecek. Başlıklar korunur. Devam edilsin mi?', deepCleanEditorNow);
+    showConfirm('Standarda Uygula',
+        'Yazı tipi, punto, renk ve boşluk artıkları temizlenecek; “Giriş / 1. / A. / Sonuç” satırları başlığa çevrilecek. Metnin kendisi değişmez. Beğenmezseniz Geri Al ile eski haline dönebilirsiniz. Devam edilsin mi?',
+        standardizeEditorNow);
+}
+document.getElementById('btn-deepclean').addEventListener('click', askStandardize);
+document.getElementById('std-fix').addEventListener('click', askStandardize);
+
+// Yazı standardı rehberi
+document.getElementById('std-guide-open').addEventListener('click', () => document.getElementById('std-guide-modal').classList.add('show'));
+document.getElementById('std-guide-close').addEventListener('click', () => document.getElementById('std-guide-modal').classList.remove('show'));
+document.getElementById('std-guide-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('show'); });
+
+// ══ STANDART KONTROL LİSTESİ ══════════════════════════════════════
+function updateStdChecklist() {
+    const list = document.getElementById('std-list');
+    if (!list) return;
+    const ed = document.getElementById('editor-content');
+    const html = sourceMode ? document.getElementById('html-source').value : ed.innerHTML;
+    const title = document.getElementById('inp-title').value.trim();
+    const excerpt = document.getElementById('inp-excerpt').value.trim();
+    const box = document.createElement('div'); box.innerHTML = html;
+    const h2s = [...box.querySelectorAll('h2')].map(h => h.textContent.replace(/\s+/g, ' ').trim());
+    const items = [
+        [title.length >= 40 && title.length <= 120, 'Başlık uzunluğu', `${title.length} karakter (önerilen 40–120)`],
+        [excerpt.length >= 150 && excerpt.length <= 300, 'Özet uzunluğu', `${excerpt.length} karakter (önerilen 150–300)`],
+        [!!document.getElementById('inp-cat').value, 'Kategori seçili', ''],
+        [!!document.getElementById('inp-img').value.trim(), 'Kapak görseli', 'yoksa kategori görseli kullanılır'],
+        [h2s.some(t => /^giriş/i.test(t)), '“Giriş” ara başlığı', ''],
+        [h2s.filter(t => !/^(giriş|sonuç)/i.test(t)).length >= 2, 'En az 2 bölüm başlığı', `${Math.max(0, h2s.filter(t => !/^(giriş|sonuç)/i.test(t)).length)} adet Ara Başlık`],
+        [h2s.some(t => /^sonuç/i.test(t)), '“Sonuç” ara başlığı', ''],
+        [!box.querySelector('h1'), 'Yazı içinde H1 yok', 'sayfa başlığı zaten H1'],
+        [!/(font-size|font-family|<font[\s>])/i.test(html), 'Yazı tipi / punto artığı yok', 'Standarda Uygula ile düzeltilir'],
+        [!/color\s*:|<font[^>]*color=/i.test(html.replace(/background(-color)?\s*:[^;"]*/gi, '')), 'Renkli yazı yok', 'gece modunda okunabilirlik'],
+    ];
+    const ok = items.filter(i => i[0]).length;
+    document.getElementById('std-score').textContent = `· ${ok}/${items.length}`;
+    list.innerHTML = items.map(([pass, label, hint]) =>
+        `<li class="${pass ? 'ok' : 'warn'}"><i class="fas ${pass ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i><span>${label}${hint ? `<small>${hint}</small>` : ''}</span></li>`).join('');
+}
+['inp-cat', 'inp-img'].forEach(id => document.getElementById(id).addEventListener('change', () => scheduleEditorUpdates()));
+
+// ══ OTOMATİK KAYIT + KURTARMA ═════════════════════════════════════
+// Telefon tarayıcıları arka plandaki sekmeyi sık sık yeniden yükler → yazılan metin kayboluyordu.
+// Editördeki her değişiklik birkaç saniye içinde bu cihaza (localStorage) kaydedilir.
+const AUTOSAVE_KEY = 'yk_autosave';
+let autosaveTimer = null, edUpdateTimer = null;
+function autosaveKey() {
+    if (editingSlug) return 'edit:' + editingSlug;
+    if (editingId) return 'edit-id:' + editingId;
+    if (loadedDraftId) return 'draft:' + loadedDraftId;
+    return 'new';
+}
+function readAutosave() { try { return JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null'); } catch { return null; } }
+function clearAutosave() { localStorage.removeItem(AUTOSAVE_KEY); const s = document.getElementById('as-status'); if (s) s.textContent = ''; }
+function doAutosave() {
+    if (!edDirty || !document.getElementById('page-editor').classList.contains('active')) return;
+    const data = getDraftData();
+    if (sourceMode) data.content = document.getElementById('html-source').value;
+    if (!data.title.trim() && !data.excerpt.trim() && !document.getElementById('editor-content').innerText.trim() && !sourceMode) return;
+    data.scheduledAt = document.getElementById('inp-schedule').checked ? document.getElementById('inp-scheduled-at').value : '';
+    try {
+        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ key: autosaveKey(), ts: Date.now(), name: data.title || 'Başlıksız yazı', data }));
+        document.getElementById('as-status').textContent = '✓ Bu cihaza otomatik kaydedildi ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+        document.getElementById('as-status').textContent = '⚠ Otomatik kayıt yapılamadı (depolama dolu) — Taslak olarak kaydedin';
+    }
+}
+function scheduleEditorUpdates() {
+    // Sayaçlar/kontrol listesi her tuşta değil, yazmaya ara verince hesaplanır (uzun yazılarda telefonda takılmayı önler)
+    clearTimeout(edUpdateTimer);
+    edUpdateTimer = setTimeout(() => { updateCounts(); autoReadTime(); updateStdChecklist(); }, 350);
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(doAutosave, 1500);
+}
+function applyEditorData(data) {
+    document.getElementById('inp-title').value   = data.title    || '';
+    document.getElementById('inp-excerpt').value = data.excerpt  || '';
+    document.getElementById('editor-content').innerHTML = data.content || '';
+    if (data.category !== undefined) document.getElementById('inp-cat').value = data.category || '';
+    if (data.date) document.getElementById('inp-date').value = data.date;
+    document.getElementById('inp-feat').checked  = !!data.featured;
+    document.getElementById('inp-img').value     = data.image    || '';
+    if (data.scheduledAt) {
+        document.getElementById('inp-schedule').checked = true;
+        document.getElementById('sched-wrap').style.display = 'block';
+        document.getElementById('inp-scheduled-at').value = data.scheduledAt;
+    }
+    if (sourceMode) toggleSourceMode();
+    updateCounts(); autoReadTime(); previewImg(); updateExcerptCount(); updateStdChecklist();
+    requestAnimationFrame(resizeEditorFields);
+    edDirty = true;
+}
+function afterEditorOpen() {
+    bulkUndo = null;
+    document.getElementById('as-status').textContent = '';
+    updateStdChecklist();
+    const a = readAutosave(), banner = document.getElementById('as-banner');
+    banner.classList.remove('show');
+    if (!a || a.key !== autosaveKey()) return;
+    const cur = getDraftData();
+    if (a.data.content === cur.content && a.data.title === cur.title && a.data.excerpt === cur.excerpt) return;
+    document.getElementById('as-banner-txt').textContent =
+        `Bu yazının kaydedilmemiş bir hâli bulundu (${new Date(a.ts).toLocaleString('tr-TR')}). Geri yüklensin mi?`;
+    banner.classList.add('show');
+}
+document.getElementById('as-restore').addEventListener('click', () => {
+    const a = readAutosave();
+    if (a) { applyEditorData(a.data); toast('Kaydedilmemiş çalışma geri yüklendi', 'success'); }
+    document.getElementById('as-banner').classList.remove('show');
 });
+document.getElementById('as-dismiss').addEventListener('click', () => {
+    clearAutosave(); document.getElementById('as-banner').classList.remove('show');
+});
+// Yazılar sayfasında: yarım kalan çalışmayı hatırlat
+function updateResumeBar() {
+    const a = readAutosave(), bar = document.getElementById('as-resume-bar');
+    if (!bar) return;
+    if (!a) { bar.classList.remove('show'); return; }
+    document.getElementById('as-resume-txt').textContent =
+        `Yarım kalmış, kaydedilmemiş bir yazı var: “${(a.name || 'Başlıksız').slice(0, 70)}” (${new Date(a.ts).toLocaleString('tr-TR')})`;
+    bar.classList.add('show');
+}
+document.getElementById('as-resume').addEventListener('click', () => {
+    const a = readAutosave(); if (!a) return;
+    const k = a.key || 'new';
+    if (k.startsWith('edit:')) {
+        const p = allPosts.find(x => x.slug === k.slice(5));
+        if (p) openEdit(p.id); else { openNewPost(); }
+    } else if (k.startsWith('draft:') && getDrafts().some(d => String(d.id) === k.slice(6))) {
+        loadDraftById(getDrafts().find(d => String(d.id) === k.slice(6)).id);
+    } else openNewPost();
+    applyEditorData(a.data);
+    document.getElementById('as-banner').classList.remove('show');
+    toast('Kaldığınız yerden devam edebilirsiniz', 'success');
+});
+document.getElementById('as-resume-dismiss').addEventListener('click', () => {
+    showConfirm('Kaydedilmemiş yazıyı sil', 'Bu cihazdaki otomatik kayıt kalıcı olarak silinecek. Emin misiniz?', () => { clearAutosave(); updateResumeBar(); });
+});
+// Sekme arka plana alınırken (telefonda uygulama değiştirme) hemen kaydet
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') doAutosave(); });
+window.addEventListener('pagehide', doAutosave);
+
+// ══ MOBİL ALT YAYIN ÇUBUĞU ═════════════════════════════════════════
+document.getElementById('mb-publish').addEventListener('click', () => savePost());
+document.getElementById('mb-preview').addEventListener('click', () => document.getElementById('btn-preview').click());
+document.getElementById('mb-draft').addEventListener('click', () => document.getElementById('btn-save-draft').click());
+(function() {   // ana yayın butonunun yazısını/durumunu alt çubuğa yansıt
+    const src = document.getElementById('btn-publish'), dst = document.getElementById('mb-publish');
+    const sync = () => { dst.innerHTML = src.innerHTML; dst.disabled = src.disabled; };
+    new MutationObserver(sync).observe(src, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
+    sync();
+})();
 
 // ── Yazı rengi
 document.getElementById('inp-forecolor').addEventListener('change', function() {
@@ -3275,14 +3800,13 @@ document.getElementById('inp-hicolor').addEventListener('change', function() {
     function insertTable(rows, cols) {
         restoreEdRange();
         document.getElementById('editor-content').focus();
-        let html = '<table style="width:100%;border-collapse:collapse;margin:1rem 0"><thead><tr>';
-        for (let c = 0; c < cols; c++)
-            html += `<th style="border:1px solid #E0DBD3;padding:.45rem .7rem;background:#F7F5F0;font-weight:700;text-align:left;font-size:.9rem">Başlık ${c+1}</th>`;
+        // Stilsiz tablo: görünümü sitenin ortak CSS'i verir (gece modunda da doğru renkler)
+        let html = '<table><thead><tr>';
+        for (let c = 0; c < cols; c++) html += `<th>Başlık ${c+1}</th>`;
         html += '</tr></thead><tbody>';
         for (let r = 0; r < rows; r++) {
             html += '<tr>';
-            for (let c = 0; c < cols; c++)
-                html += '<td style="border:1px solid #E0DBD3;padding:.45rem .7rem;font-size:.9rem"> </td>';
+            for (let c = 0; c < cols; c++) html += '<td><br></td>';
             html += '</tr>';
         }
         html += '</tbody></table><p><br></p>';
@@ -3453,6 +3977,8 @@ document.getElementById('inp-hicolor').addEventListener('change', function() {
     function replaceAll(search, replace) {
         clearHighlights();
         const ed = document.getElementById('editor-content');
+        const before = ed.innerHTML;
+        setTimeout(() => { if (ed.innerHTML !== before) bulkUndo = { before, after: ed.innerHTML }; }, 0);   // Geri Al ile geri alınabilsin
         const re = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
         let count = 0;
         function walk(node) {
@@ -3521,10 +4047,16 @@ document.getElementById('inp-hicolor').addEventListener('change', function() {
     replaceInp.addEventListener('keydown', e => { if (e.key === 'Escape') closeFind(); if (e.key === 'Enter') document.getElementById('replace-all-btn').click(); });
 })();
 function execCmd(cmd) {
-    document.getElementById('editor-content').focus();
+    if (cmd === 'undo' && tryBulkUndo()) return;      // son toplu işlem önce geri alınır
+    edFocusRestore();
     document.execCommand(cmd,false,null); onEditorChange();
 }
-function onEditorChange() { edDirty = true; updateCounts(); autoReadTime(); if(sourceMode) document.getElementById('html-source').value=document.getElementById('editor-content').innerHTML; }
+function onEditorChange() {
+    edDirty = true;
+    if (sourceMode) document.getElementById('html-source').value = document.getElementById('editor-content').innerHTML;
+    scheduleEditorUpdates();
+}
+document.getElementById('html-source').addEventListener('input', () => { edDirty = true; scheduleEditorUpdates(); });
 function updateCounts() {
     const t = document.getElementById('editor-content').innerText||'';
     document.getElementById('word-count').textContent = `${t.trim()?t.trim().split(/\s+/).length:0} kelime`;
@@ -3546,8 +4078,8 @@ function toggleSourceMode() {
         tb.style.opacity=''; tb.style.pointerEvents=''; btn.classList.remove('on'); sourceMode=false; updateCounts();
     }
 }
-document.getElementById('inp-title').addEventListener('input',function(){edDirty=true;autoResize(this);autoReadTime();});
-document.getElementById('inp-excerpt').addEventListener('input',function(){edDirty=true;autoResize(this);updateExcerptCount();});
+document.getElementById('inp-title').addEventListener('input',function(){edDirty=true;autoResize(this);scheduleEditorUpdates();});
+document.getElementById('inp-excerpt').addEventListener('input',function(){edDirty=true;autoResize(this);updateExcerptCount();scheduleEditorUpdates();});
 
 // Kazara sayfadan çıkışa (geri hareketi, sekme kapatma) karşı uyarı — iş kaybını önler
 window.addEventListener('beforeunload', function(e){
@@ -3579,7 +4111,8 @@ function showPage(name, skipReload){
     if(m) m.classList.add('active');
     if(name!=='editor') document.getElementById('topbar-title').textContent=PAGE_TITLES[name]||'';
     closeSidebar();
-    if(name==='posts'){ if(skipReload) renderList(); else loadPosts(); }
+    if(name==='posts'){ if(skipReload) renderList(); else loadPosts(); updateResumeBar(); }
+    if(name!=='editor') document.getElementById('as-banner').classList.remove('show');
     if(name==='trash') loadTrashPage();
     if(name==='stats') loadStatsPage();
     if(name==='faq') loadFaqPage();
@@ -3637,7 +4170,7 @@ document.addEventListener('keydown',e=>{
         e.preventDefault();
         if(document.getElementById('page-editor').classList.contains('active')) savePost();
     }
-    if(e.key==='Escape'){closeConfirm();closeFaqModal();closeQAModal();closeSidebar();document.getElementById('preview-modal').classList.remove('show');document.getElementById('drafts-modal').classList.remove('show');document.getElementById('find-modal').classList.remove('show');document.getElementById('link-modal').classList.remove('show');}
+    if(e.key==='Escape'){closeConfirm();closeFaqModal();closeQAModal();closeSidebar();document.getElementById('preview-modal').classList.remove('show');document.getElementById('drafts-modal').classList.remove('show');document.getElementById('find-modal').classList.remove('show');document.getElementById('link-modal').classList.remove('show');document.getElementById('std-guide-modal').classList.remove('show');}
 });
 
 // ════════════════════════════════════════════
@@ -3655,7 +4188,7 @@ async function readFaqCats() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     let items = [];
-    try { items = JSON.parse(b64Dec(d.content.replace(/\n/g,''))); } catch { items = []; }
+    try { items = JSON.parse(await ghText(d)); } catch { items = []; }
     return { items, sha: d.sha };
 }
 
@@ -3733,7 +4266,7 @@ async function readFaq() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     let items = [];
-    try { items = JSON.parse(b64Dec(d.content.replace(/\n/g,''))); } catch { items = []; }
+    try { items = JSON.parse(await ghText(d)); } catch { items = []; }
     return { items, sha: d.sha };
 }
 
@@ -3933,7 +4466,7 @@ async function readComments() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     let items = [];
-    try { items = JSON.parse(b64Dec(d.content.replace(/\n/g,''))); } catch { items = []; }
+    try { items = JSON.parse(await ghText(d)); } catch { items = []; }
     return { items, sha: d.sha };
 }
 
