@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(claude mcp *)",
-      "Bash(python bot/bot.py*)",
       "Bash(pip install *)",
       "Bash(python -c *)",
       "Bash(python -m *)",
