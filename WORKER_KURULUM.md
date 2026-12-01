@@ -3,6 +3,16 @@
 Bu Worker, sitedeki **soru/yorum formlarını** doğrudan admin panelinin **Gelen Kutusu**'na düşürür.
 GitHub token Cloudflare'de gizli kalır; public repo'ya hiç girmez.
 
+> **Worker zaten kuruluysa ve yalnızca güncelliyorsan (2026-12 güncellemesi):**
+> Cloudflare → Workers & Pages → `yk-inbox` → **Edit code** → editördeki kodun TAMAMINI bu repodaki
+> güncel `worker.js` ile değiştir → **Deploy**. Ortam değişkenleri aynen kalır; başka bir şey gerekmez.
+> Repo'ya push etmek Worker'ı **güncellemez**, bu adım elle yapılmalıdır.
+>
+> Güncellemede neler değişti:
+> - Yalnızca yargikalemi.com'dan gelen gönderiler kabul ediliyor (doğrudan bot istekleri reddediliyor)
+> - Aynı anda gelen iki gönderi çakışırsa 4 kez yeniden deneniyor (önceden 1 kez → biri kaybolabiliyordu)
+> - comments.json 1 MB'ı aşsa da okunabiliyor
+
 ---
 
 ## 1. Cloudflare hesabı + Worker oluştur
@@ -23,7 +33,7 @@ Worker sayfası → **Settings** → **Variables and Secrets** → şunları ekl
 |------|-----|-------|
 | `GH_TOKEN` | **Secret (Encrypt)** | 2. adımdaki token |
 | `GH_REPO` | Text | `yargikalemi/yargikalemi.github.io` |
-| `ALLOWED_ORIGIN` | Text | `https://yargikalemi.com` |
+| `ALLOWED_ORIGIN` | Text | `https://yargikalemi.com` (yargikalemi.com, www ve github.io zaten varsayılan olarak izinli; ek adres gerekirse virgülle yaz) |
 | `FORMSPREE_URL` | Text (ops.) | `https://formspree.io/f/xwvjaebn` — e-posta bildirimi istersen |
 
 **Save / Deploy.**
@@ -33,7 +43,7 @@ Worker'ın adresi şuna benzer:
 ```
 https://yk-inbox.<kullanıcı-adın>.workers.dev
 ```
-Bu adresi bana söyle; ben tek komutla **tüm form sayfalarına** (10 yazı + ana sayfa + yeni yazı şablonu) işlerim.
+Adres `assets/post.js` (tüm yazı sayfaları) ve `index.html` içindeki `INBOX_ENDPOINT` sabitinde tanımlıdır.
 
 ---
 
