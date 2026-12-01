@@ -46,9 +46,8 @@ Kullanım: site ve admin paneli telefondan da yoğun kullanılıyor → her değ
 - Ek yedekler: Masaüstünde `Yargikalemi_YEDEK_2026-12-01.zip` ve `.bundle`
 
 # NOTLAR
-- Yazı #12 (gozaltina-alindiginizda...): canlı sayfanın gövdesi posts.json'daki içerikten FARKLI. Admin'den bu yazı
-  düzenlenip kaydedilirse posts.json'daki sürüm sayfaya yazılır. Hangisinin doğru olduğu sahibine sorulmalı.
-- "Tüm Sayfaları Oluştur" (Ayarlar) sayfaları posts.json'dan yeniden üretir → #12 için yukarıdaki not geçerli.
+- Yazı #12 (gozaltina-alindiginizda...): canlı sayfa ile posts.json'daki metin AYNI; tek fark sitede ilk paragrafın
+  "…isteyin." cümlesinden sonra ikiye bölünmüş olması. Panelden kaydedilirse bu bölünme kalkar (önemsiz).
 
 # TEST (yerel)
 - Statik sunucu ile aç (ör. `npx serve .`); admin'i test ederken GitHub API'yi taklit et, gerçek token kullanma.
