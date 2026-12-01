@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.js"></script>
 <title>Yasal Bilgiler — Yargı Kalemi</title>
 <meta name="description" content="Yargı Kalemi gizlilik politikası, kullanım şartları ve KVKK aydınlatma metni.">
 <meta name="robots" content="index, follow">
@@ -14,7 +16,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#F7F5F0;--bg-card:#fff;--accent:#0D9488;--accent-h:#0F766E;--text:#1A2B3C;--text2:#4A5568;--text3:#8896A4;--border:#E0DBD3;--nav-bg:#fff}
-[data-theme="dark"]{--bg:#0D1B2A;--bg-card:#112236;--accent:#2DD4BF;--accent-h:#5EEAD4;--text:#E8E4DC;--text2:#9EB0C2;--text3:#5E7287;--border:#1C3148;--nav-bg:#091524}
+[data-theme="dark"]{color-scheme:dark;--bg:#0D1B2A;--bg-card:#112236;--accent:#2DD4BF;--accent-h:#5EEAD4;--text:#E8E4DC;--text2:#9EB0C2;--text3:#5E7287;--border:#1C3148;--nav-bg:#091524}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{font-size:16px;scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .25s,color .25s}
@@ -145,10 +147,5 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
 <footer>
   <a href="index.html">Yargı Kalemi</a> — Bilgiyle güçlenen hak arayışı.
 </footer>
-<script>
-var html=document.documentElement,tb=document.getElementById('theme-btn');
-if(localStorage.getItem('yk_theme')==='dark'){html.dataset.theme='dark';tb.innerHTML='<i class="fas fa-sun"></i>';}
-tb.addEventListener('click',function(){var d=html.dataset.theme==='dark';html.dataset.theme=d?'light':'dark';tb.innerHTML=d?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';localStorage.setItem('yk_theme',d?'light':'dark');});
-</script>
 </body>
 </html>

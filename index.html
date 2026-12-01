@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
     <title>Yargı Kalemi — Hukuk Blogu</title>
+    <!-- Tema, sayfa boyanmadan önce uygulanır (gece modunda beyaz parlama olmaz) -->
+    <script src="assets/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -1111,6 +1114,9 @@
         }
         .modal-content ul { padding-left: 1.5rem; margin-bottom: 1rem; }
         .modal-content ul li { margin-bottom: 0.5rem; }
+        /* Gece modu: Word'den gelen sabit koyu renkler koyu zeminde görünmez olmasın */
+        [data-theme="dark"] .modal-content font[color],
+        [data-theme="dark"] .modal-content [style*="color"] { color: inherit !important; }
         .modal-divider { height: 2px; background: var(--accent); width: 50px; margin-bottom: 1.5rem; }
 
         /* =============================================
@@ -1521,23 +1527,7 @@
 </div>
 
 <script>
-    /* =============================================
-       THEME
-    ============================================= */
-    const html = document.documentElement;
-    const themeBtn = document.getElementById('theme-btn');
-
-    if (localStorage.getItem('theme') === 'dark') {
-        html.setAttribute('data-theme', 'dark');
-        themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
-    }
-
-    themeBtn.addEventListener('click', () => {
-        const isDark = html.getAttribute('data-theme') === 'dark';
-        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-        localStorage.setItem('theme', isDark ? 'light' : 'dark');
-    });
+    /* THEME → assets/theme.js (tüm sayfalarda ortak; <head> içinde yüklenir) */
 
     /* =============================================
        MOBILE MENU
@@ -1620,6 +1610,21 @@
     function postImg(post) {
         return post.image || CATEGORY_IMG[post.category] || DEFAULT_IMG;
     }
+    // Yerel PNG/JPG görsellerin yanında hafif WebP kopyası var (x.png → x.png.webp, ~%90 daha küçük).
+    // WebP yüklenemezse onerror ile orijinal dosyaya düşülür.
+    function webpOf(src) {
+        if (!src || /^https?:/i.test(src)) return null;
+        return (/^images\/[^?#]+\.(png|jpe?g|jfif)$/i.test(src) || /^(cezahukuku\.jpg|idarehukuku\.jpeg|yazifoto\.jpg)$/.test(src)) ? src + '.webp' : null;
+    }
+    function cardMedia(img) {
+        if (!img) return '';
+        const w = webpOf(img), src = w || img;
+        const fallback = w ? "if(!this.dataset.f){this.dataset.f=1;this.src='" + img + "';var b=this.previousElementSibling;if(b)b.style.backgroundImage='url(" + img + ")';return;}" : '';
+        return '<div class="card-blur-bg" style="background-image:url(' + src + ');"></div>' +
+               '<img class="card-img-sharp" loading="lazy" decoding="async" src="' + src + '" alt="" ' +
+                    'onload="this.classList.add(\'loaded\');var b=this.previousElementSibling;if(b)b.classList.add(\'loaded\');" ' +
+                    'onerror="' + fallback + 'this.remove();">';
+    }
 
     async function loadPosts() {
         try {
@@ -1651,11 +1656,7 @@
         sec.style.display = '';
         const img = postImg(post);
         const col = catColor(post.category);
-        const media = img
-            ? '<div class="card-blur-bg" style="background-image:url(' + img + ');"></div>' +
-              '<img class="card-img-sharp" loading="lazy" decoding="async" src="' + img + '" alt="" ' +
-                   'onload="this.classList.add(\'loaded\');var b=this.previousElementSibling;if(b)b.classList.add(\'loaded\');" onerror="this.remove();">'
-            : '';
+        const media = cardMedia(img);
         card.innerHTML =
             '<div class="featured-media"><span class="featured-badge">★ Editörün Seçimi</span>' + media + '</div>' +
             '<div class="featured-content">' +
@@ -1724,12 +1725,7 @@
             art.dataset.slug = post.slug || '';
             const img = postImg(post);
             const col = catColor(post.category);
-            const imgLayers = img
-                ? '<div class="card-blur-bg" style="background-image:url(' + img + ');"></div>' +
-                  '<img class="card-img-sharp" loading="lazy" decoding="async" src="' + img + '" alt="" ' +
-                       'onload="this.classList.add(\'loaded\');var b=this.previousElementSibling;if(b)b.classList.add(\'loaded\');" ' +
-                       'onerror="this.remove();">'
-                : '';
+            const imgLayers = cardMedia(img);
             art.innerHTML =
                 '<div class="card-accent-bar" style="background:' + col + '"></div>' +
                 '<div class="card-img">' + imgLayers + '</div>' +
@@ -1892,19 +1888,15 @@
     async function openPost(id) {
         const post = allPosts.find(p => p.id === id);
         if (!post) return;
-        if (post.slug) {
-            try {
-                const r = await fetch('posts/' + post.slug + '.html', { method: 'HEAD' });
-                if (r.ok) { window.location.href = 'posts/' + post.slug + '.html'; return; }
-            } catch(e) {}
-        }
+        // Yazı sayfasına doğrudan git (eskiden önce HEAD isteği atılıyordu → mobilde gecikme)
+        if (post.slug) { window.location.href = 'posts/' + post.slug + '.html'; return; }
         // Fallback modal for posts without a page or when page missing
         document.getElementById('modal-cat').textContent = post.category;
         document.getElementById('modal-title').textContent = post.title;
         document.getElementById('modal-meta').innerHTML =
             '<span><i class="far fa-calendar-alt"></i> ' + post.date + '</span>' +
             '<span><i class="far fa-clock"></i> ' + (typeof post.readTime === 'string' ? post.readTime : post.readTime + ' dk') + '</span>';
-        const imgHtml = '<img src="' + postImg(post) + '" style="width:100%;border-radius:4px;margin-bottom:1.2rem;object-fit:cover;object-position:center;max-height:320px;">';
+        const imgHtml = '<img src="' + (webpOf(postImg(post)) || postImg(post)) + '" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + postImg(post) + '\'}" style="width:100%;border-radius:4px;margin-bottom:1.2rem;object-fit:cover;object-position:center;max-height:320px;">';
         document.getElementById('modal-content').innerHTML = imgHtml + (post.content || '<p>' + post.excerpt + '</p>');
         document.getElementById('modal-overlay').classList.add('open');
         document.body.style.overflow = 'hidden';
