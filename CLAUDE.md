@@ -17,8 +17,13 @@ Kullanım: site ve admin paneli telefondan da yoğun kullanılıyor → her değ
 - Veri: `posts.json`, `categories.json`, `faq.json`, `faq-categories.json`, `comments.json`, `trash.json`
 - `posts-index.json` → ana sayfanın yüklediği hafif liste (content yok). posts.json ile AYNI commit'te yazılır
   (`publishPosts` / `savePosts`); yoksa index.html posts.json'a düşer
-- Taslaklar: cihazda (localStorage `yk_drafts`) + GİZLİ depo `yargikalemi/yargikalemi-taslaklar` → drafts.json.
-  Site deposu herkese açık olduğu için taslaklar ASLA bu depoya yazılmaz
+- GİZLİ depo `yargikalemi/yargikalemi-gizli`: drafts.json (taslaklar; cihazda da localStorage `yk_drafts`) ve
+  iletisim.json (okuyucu e-postaları: { "<yorum id>": "eposta" }). Site dosyaları herkese açık yayınlandığı için
+  taslaklar ve e-postalar ASLA site deposuna yazılmaz. comments.json'da authorEmail BULUNMAZ (KVKK);
+  admin `writeComments()` e-postayı ayırır, `readComments()` geri ekler; Worker `saveContact()` ile yazar
+- İkonlar: favicon.ico (16/32/48), favicon-96.png, apple-touch-icon.png, icon-192/512.png, site.webmanifest (kök dizin)
+- Adresler uzantısız yayınlanır (canonical, sitemap, paylaşım: /posts/<slug>). Dosyalar yine posts/<slug>.html.
+  GoatCounter'a yol HER ZAMAN .html'li gider (theme.js `goatcounter.path`) → okunma sayıları bölünmez
 - posts.json'daki `updated` (YYYY-AA-GG) alanı: sitemap lastmod ve JSON-LD dateModified için
 - Görseller: `images/`. Eski PNG/JPG'lerin yanında `x.png.webp` kopyası var; site önce WebP'yi dener,
   yüklenemezse orijinale düşer. Yeni yüklemeler admin'de otomatik WebP'ye çevrilir.

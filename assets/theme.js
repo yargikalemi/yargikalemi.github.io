@@ -7,6 +7,14 @@
  *  - <html style="color-scheme"> ayarlar → tarayıcının "zorla karanlık mod"u
  *    (Chrome/Samsung Internet) sitenin renklerini bozmaz
  */
+/* GoatCounter (ziyaret sayacı): yazı adresleri uzantısız (/posts/yazi) veya .html'li (/posts/yazi.html)
+   gelebilir. Okunma sayıları bölünmesin diye sayaca HER ZAMAN .html'li biçim gönderilir (eski kayıtlarla aynı). */
+window.goatcounter = window.goatcounter || {};
+window.goatcounter.path = function (p) {
+    p = p.split('?')[0].split('#')[0];
+    return /^\/posts\/[^\/.]+$/.test(p) ? p + '.html' : p;
+};
+
 (function () {
     var KEY = 'yk_theme';
     var root = document.documentElement;

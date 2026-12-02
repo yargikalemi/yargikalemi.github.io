@@ -13,12 +13,15 @@
  *   GH_REPO                   → ör. yargikalemi/yargikalemi.github.io
  *   ALLOWED_ORIGIN            → ör. https://yargikalemi.com  (virgülle birden fazla yazılabilir)
  *   FORMSPREE_URL   (ops.)    → e-posta bildirimi için Formspree adresi
+ *   PRIVATE_REPO    (ops.)    → okuyucu e-postalarının saklandığı GİZLİ depo (varsayılan: <sahip>/yargikalemi-gizli)
  *
  * 2026-12 güncellemesi:
  *   - Yalnızca izinli sitelerden (Origin) gelen istekler kabul edilir → doğrudan bot/spam istekleri reddedilir
  *   - Aynı anda gelen gönderilerde çakışma olursa 4 kez artan beklemeyle yeniden denenir (önceden 1 kez)
  *   - Kayıt kimlikleri benzersiz (aynı milisaniyede gelen iki gönderi çakışmaz)
  *   - Aşırı büyük gövdeler reddedilir
+ *   - KVKK: okuyucu e-postaları herkese açık comments.json'a YAZILMAZ; gizli depoya (iletisim.json) yazılır.
+ *     Gizli depoya erişilemezse e-posta hiçbir yere kaydedilmez (yalnızca e-posta bildiriminde gider).
  */
 
 const GH_API = 'https://api.github.com';
@@ -94,7 +97,6 @@ export default {
         postTitle: title,
         anonymous: isAnon,
         authorName: isAnon ? '' : String(data.ad || '').slice(0, 120).trim(),
-        authorEmail: email,
         text,
         date: new Date().toISOString(),
       };
@@ -108,7 +110,6 @@ export default {
         postSlug: slug,
         postTitle: title,
         askerName: String(data.ad || '').slice(0, 120).trim(),
-        authorEmail: email,
         question,
         answer: '',
         date: new Date().toISOString(),
@@ -124,6 +125,14 @@ export default {
       }
     }
     if (!saved) return json({ ok: false, error: 'github' }, 502, cors);
+
+    // ---- E-posta: yalnızca GİZLİ depoya (herkese açık dosyaya asla) ----
+    if (email) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try { await saveContact(env, id, email); break; }
+        catch (e) { if (attempt < 2) await sleep(300 * (attempt + 1)); }
+      }
+    }
 
     // ---- Opsiyonel e-posta bildirimi ----
     if (env.FORMSPREE_URL) {
@@ -180,6 +189,23 @@ async function appendComment(env, entry) {
 
   const w = await fetch(url, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!w.ok) throw new Error('write ' + w.status);
+}
+
+async function saveContact(env, id, email) {
+  const repo = env.PRIVATE_REPO || (String(env.GH_REPO || '').split('/')[0] + '/yargikalemi-gizli');
+  const url = `${GH_API}/repos/${repo}/contents/iletisim.json`;
+  const headers = { 'Authorization': `token ${env.GH_TOKEN}`, 'Accept': 'application/vnd.github+json', 'User-Agent': 'yk-inbox-worker' };
+  let map = {}, sha = '';
+  const r = await fetch(url, { headers });
+  if (r.ok) {
+    const d = await r.json(); sha = d.sha;
+    try { map = JSON.parse(decodeB64(d.content)) || {}; } catch { map = {}; }
+  } else if (r.status !== 404) throw new Error('contacts read ' + r.status);
+  map[id] = email;
+  const body = { message: 'İletişim: ' + id, content: encodeB64(JSON.stringify(map, null, 2)) };
+  if (sha) body.sha = sha;
+  const w = await fetch(url, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!w.ok) throw new Error('contacts write ' + w.status);
 }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }

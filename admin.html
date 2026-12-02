@@ -9,7 +9,8 @@
 <title>Yargı Kalemi — Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="icon" type="image/png" href="logo1.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root {
     --bg-base:       #F7F5F0;
@@ -1416,7 +1417,7 @@ function buildPostHtml(post, opts) {
     const imgMeta  = (post.image || DEFAULT_IMG).startsWith('http')
                      ? (post.image || DEFAULT_IMG)
                      : 'https://yargikalemi.com/' + (post.image || DEFAULT_IMG);
-    const pageUrl  = 'https://yargikalemi.com/posts/' + slug + '.html';
+    const pageUrl  = 'https://yargikalemi.com/posts/' + slug;   // uzantısız: Cloudflare Pages .html'i buraya yönlendirir
     const pageTitle = (post.title || '') + ' — Yargı Kalemi';
     const iso      = trDateISO(post.date);
     const bodyCls  = opts.bodyClass || ('post-body' + (isStdContent(post.content) ? ' yk-std' : ''));
@@ -1463,8 +1464,10 @@ function buildPostHtml(post, opts) {
   "publisher": { "@type": "Organization", "name": "Yargı Kalemi", "logo": { "@type": "ImageObject", "url": "https://yargikalemi.com/logo1.png" } }
 }
 <\/script>
-<link rel="icon" type="image/png" href="../logo1.png">
-<link rel="apple-touch-icon" href="../logo1.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0D9488">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1638,9 +1641,9 @@ function buildSitemapXml() {
         if (p.scheduledAt && new Date(p.scheduledAt) > now) continue;  // henüz yayımlanmamış
         // Gerçek güncellenme tarihi (eskiden her kayıtta TÜM yazılara "bugün" yazılıyordu)
         const lastmod = p.updated || trDateISO(p.date) || today;
-        urls.push(`  <url><loc>${base}/posts/${p.slug}.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`);
+        urls.push(`  <url><loc>${base}/posts/${p.slug}</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`);
     }
-    urls.push(`  <url><loc>${base}/yasal.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>`);
+    urls.push(`  <url><loc>${base}/yasal</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>`);
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
@@ -1689,7 +1692,7 @@ let orderDirty  = false;     // sürükle-bırak ile sıra değişti ama henüz 
 let editingSlug = null;      // düzenlenen yazının kalıcı kimliği (id sıra numarası olduğu için kayabilir)
 // Açılışta (boot → launchApp) senkron çalışan fonksiyonlar bunları kullanır → burada, boot'tan ÖNCE tanımlanmalı
 let ghLogin = '';
-const DRAFTS_REPO = GH_REPO.split('/')[0] + '/yargikalemi-taslaklar';
+const PRIVATE_REPO = GH_REPO.split('/')[0] + '/yargikalemi-gizli';   // GİZLİ depo: taslaklar + okuyucu e-postaları
 let cloud = { state: 'unknown', items: [], sha: '' };   // state: unknown | ok | missing | error
 let lastEdRange = null;
 let bulkUndo = null;
@@ -2835,11 +2838,11 @@ function migrateOldDraft() {
 
 // ══ BULUT TASLAKLARI (tüm cihazlarda ortak) ═══════════════════════
 // Site deposu HERKESE AÇIK olduğu için taslaklar oraya konamaz (yayınlanmamış yazılar okunabilirdi).
-// Taslaklar ayrı, GİZLİ bir depoda tutulur: <sahip>/yargikalemi-taslaklar → drafts.json
+// Taslaklar ayrı, GİZLİ bir depoda tutulur: <sahip>/yargikalemi-gizli → drafts.json
 // Her taslak önce bu cihaza anında kaydedilir, sonra buluta senkronlanır; bulut yoksa yerel çalışmaya devam eder.
 function cloudApi(path, opts) {
     opts = opts || {};
-    return fetch(`https://api.github.com/repos/${DRAFTS_REPO}${path}`, { ...opts, headers: { ...ghH(), 'Accept': 'application/vnd.github+json' } });
+    return fetch(`https://api.github.com/repos/${PRIVATE_REPO}${path}`, { ...opts, headers: { ...ghH(), 'Accept': 'application/vnd.github+json' } });
 }
 async function cloudRefresh() {
     try {
@@ -2875,11 +2878,11 @@ const cloudRemove = id => cloudMutate(items => items.filter(x => x.id !== id), '
 async function cloudCreateRepo() {
     const owner = GH_REPO.split('/')[0];
     if (ghLogin && ghLogin.toLowerCase() !== owner.toLowerCase()) {
-        toast(`Gizli taslak deposunu yalnızca "${owner}" hesabının token'ı oluşturabilir (siz: @${ghLogin}).`, 'error');
+        toast(`Gizli depoyu yalnızca "${owner}" hesabının token'ı oluşturabilir (siz: @${ghLogin}).`, 'error');
         return false;
     }
     const r = await fetch('https://api.github.com/user/repos', { method: 'POST', headers: { ...ghH(), 'Accept': 'application/vnd.github+json' },
-        body: JSON.stringify({ name: 'yargikalemi-taslaklar', private: true, auto_init: true, description: 'Yargı Kalemi admin paneli taslakları (GİZLİ — herkese açık yapmayın)' }) });
+        body: JSON.stringify({ name: 'yargikalemi-gizli', private: true, auto_init: true, description: 'Yargı Kalemi: taslaklar ve okuyucu iletişim bilgileri (GİZLİ — asla herkese açık yapmayın)' }) });
     if (!r.ok) { const d = await r.json().catch(() => ({})); toast('Depo oluşturulamadı: ' + (d.message || r.status), 'error'); return false; }
     await new Promise(res => setTimeout(res, 1500));   // GitHub'ın depoyu hazırlaması
     await cloudRefresh();
@@ -2937,7 +2940,7 @@ document.getElementById('btn-save-draft').addEventListener('click', async () => 
     const ok = await cloudUpsert(entry).catch(() => false);
     btn.disabled = false;
     if (ok) { toast('💾 Taslak kaydedildi — tüm cihazlarda görünür', 'success'); edDirty = false; }
-    else if (cloud.state === 'missing') toast('💾 Taslak bu cihaza kaydedildi. Tüm cihazlarda görmek için Taslaklar penceresinden bulut deposunu oluşturun.', 'info');
+    else if (cloud.state === 'missing') toast('💾 Taslak bu cihaza kaydedildi. Tüm cihazlarda görmek için Taslaklar penceresinden gizli depoyu oluşturun.', 'info');
     else toast('💾 Taslak bu cihaza kaydedildi (buluta ulaşılamadı; sonra Taslaklar penceresinden yükleyebilirsiniz)', 'info');
     updateDraftCount();
 });
@@ -2952,7 +2955,7 @@ function renderDraftsList() {
     const drafts = mergedDrafts();
     let head = '';
     if (cloud.state === 'unknown') head = '<div class="drafts-cloud"><div class="spinner"></div> Bulut taslakları yükleniyor…</div>';
-    else if (cloud.state === 'missing') head = `<div class="drafts-cloud warn"><i class="fas fa-cloud"></i><div>Taslaklar şu an yalnızca bu cihazda. Telefon ve bilgisayarda ortak görmek için <b>gizli</b> bir taslak deposu gerekiyor (bir kez).<br><button class="dl-load" id="cloud-create"><i class="fas fa-plus"></i> Gizli taslak deposunu oluştur</button></div></div>`;
+    else if (cloud.state === 'missing') head = `<div class="drafts-cloud warn"><i class="fas fa-cloud"></i><div>Taslaklar şu an yalnızca bu cihazda. Telefon ve bilgisayarda ortak görmek için <b>gizli</b> bir depo gerekiyor (bir kez; okuyucu e-postaları da orada güvenle saklanır).<br><button class="dl-load" id="cloud-create"><i class="fas fa-plus"></i> Gizli depoyu oluştur</button></div></div>`;
     else if (cloud.state === 'error') head = '<div class="drafts-cloud warn"><i class="fas fa-triangle-exclamation"></i><div>Bulut taslaklarına ulaşılamadı; yalnızca bu cihazdakiler gösteriliyor. (Token bu depoya erişemiyor olabilir.)</div></div>';
     else head = '<div class="drafts-cloud ok"><i class="fas fa-cloud"></i> Bulut taslakları açık — tüm cihazlarda ortak (gizli depo)</div>';
     if (!drafts.length) {
@@ -2975,7 +2978,7 @@ function renderDraftsList() {
     const cb = document.getElementById('cloud-create');
     if (cb) cb.addEventListener('click', async () => {
         cb.disabled = true; cb.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Oluşturuluyor…';
-        if (await cloudCreateRepo()) toast('Gizli taslak deposu oluşturuldu', 'success');
+        if (await cloudCreateRepo()) toast('Gizli depo oluşturuldu', 'success');
         renderDraftsList(); updateDraftCount();
     });
 }
@@ -4620,11 +4623,54 @@ async function readComments() {
     const d = await r.json();
     let items = [];
     try { items = JSON.parse(await ghText(d)); } catch { items = []; }
+    // E-postalar gizli depodan eklenir (yalnızca panelde görünür)
+    const contacts = await readContacts();
+    items.forEach(c => { if (!c.authorEmail && contacts[c.id]) c.authorEmail = contacts[c.id]; });
     return { items, sha: d.sha };
 }
 
+// ── KVKK: okuyucu e-postaları HERKESE AÇIK comments.json'a yazılmaz ──
+// comments.json sitede herkese açık yayınlanır (yargikalemi.com/comments.json). E-postalar gizli depoda
+// (iletisim.json → { "<yorum id>": "eposta" }) tutulur; panel okurken eşleştirir.
+async function readContacts() {
+    try {
+        const r = await cloudApi('/contents/iletisim.json');
+        if (!r.ok) return {};
+        const o = JSON.parse(await ghText(await r.json()));
+        return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch { return {}; }
+}
+async function saveContacts(add) {
+    if (!Object.keys(add).length) return true;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        let map = {}, sha = '';
+        const g = await cloudApi('/contents/iletisim.json');
+        if (g.ok) { const d = await g.json(); sha = d.sha; try { map = JSON.parse(await ghText(d)) || {}; } catch { map = {}; } }
+        else if (g.status !== 404) return false;
+        const same = Object.keys(add).every(k => map[k] === add[k]);
+        if (same) return true;
+        Object.assign(map, add);
+        const body = { message: 'İletişim bilgileri güncellendi', content: b64Enc(JSON.stringify(map, null, 2)) };
+        if (sha) body.sha = sha;
+        const p = await cloudApi('/contents/iletisim.json', { method: 'PUT', body: JSON.stringify(body) });
+        if (p.ok) return true;
+        if (p.status !== 409 && p.status !== 422) return false;   // 404 = gizli depo yok
+        await new Promise(res => setTimeout(res, 500));
+    }
+    return false;
+}
+
 async function writeComments(items, sha, msg) {
-    const body = { message: msg, content: b64Enc(JSON.stringify(items, null, 2)) };
+    const add = {};
+    const pub = items.map(c => {
+        if (!c.authorEmail) return c;
+        add[c.id] = c.authorEmail;
+        const { authorEmail, ...rest } = c;      // herkese açık dosyaya e-posta GİTMEZ
+        return rest;
+    });
+    if (Object.keys(add).length && !(await saveContacts(add).catch(() => false)))
+        toast('E-posta adresleri gizli depoya kaydedilemedi (gizli depo yok veya erişilemiyor). Güvenlik için herkese açık dosyaya da yazılmadı.', 'error');
+    const body = { message: msg, content: b64Enc(JSON.stringify(pub, null, 2)) };
     if (sha) body.sha = sha;
     const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/comments.json`, {
         method: 'PUT', headers: ghH(), body: JSON.stringify(body)

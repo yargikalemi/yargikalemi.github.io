@@ -17,8 +17,10 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
-    <link rel="icon" type="image/png" href="logo1.png">
-    <link rel="apple-touch-icon" href="logo1.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0D9488">
 
     <!-- SEO -->
@@ -1857,7 +1859,7 @@
     function postPageUrl(slug) {
         if (slug) {
             const base = window.location.href.replace(/\/[^\/]*$/, '/');
-            return base + 'posts/' + slug + '.html';
+            return base + 'posts/' + slug;
         }
         return window.location.href;
     }
@@ -1896,7 +1898,7 @@
         const post = allPosts.find(p => p.id === id);
         if (!post) return;
         // Yazı sayfasına doğrudan git (eskiden önce HEAD isteği atılıyordu → mobilde gecikme)
-        if (post.slug) { window.location.href = 'posts/' + post.slug + '.html'; return; }
+        if (post.slug) { window.location.href = 'posts/' + post.slug; return; }
         // Sayfası olmayan (çok eski) yazı: metni yalnızca bu durumda tam dosyadan çek
         if (post.content === undefined) {
             try { const full = await (await fetch('posts.json?_=' + Date.now())).json(); const f = full.find(p => p.id === id); if (f) post.content = f.content; } catch(e) {}
@@ -2034,7 +2036,7 @@
                     var src = '';
                     if (c.postSlug) {
                         var t = askCleanTitle(c.postTitle || c.postSlug);
-                        src = '<a class="ask-qa-src" href="posts/' + encodeURIComponent(c.postSlug) + '.html"><i class="fas fa-file-lines"></i> ' + askQaEsc(t) + '</a>';
+                        src = '<a class="ask-qa-src" href="posts/' + encodeURIComponent(c.postSlug) + '"><i class="fas fa-file-lines"></i> ' + askQaEsc(t) + '</a>';
                     }
                     var meta = (asker || src) ? '<div class="ask-qa-meta">' + asker + src + '</div>' : '';
                     return '<div class="ask-qa-item">' +
